@@ -1080,6 +1080,43 @@ new IntersectionObserver(([e]) => { passouHero = !e.isIntersecting; upd(); }).ob
 const vis = new Set();
 const ioFim = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); noFim = vis.size > 0; upd(); });
 fim.forEach(el => el && ioFim.observe(el));
+
+/* Cartas no telemóvel (14/12): a secção fica presa no ecrã e, ao descer com o dedo, as cartas passam sozinhas para o lado */
+{
+  const sec = document.getElementById('servicos');
+  const wrap = sec && sec.querySelector('.wrap');
+  const baralho = sec && sec.querySelector('.cartas');
+  const mq = matchMedia('(max-width:560px)');
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  let ativo = false, inicio = 0, extra = 0, max = 0, largura = 0;
+  const mover = () => {
+    if (!ativo) return;
+    const p = Math.min(1, Math.max(0, (scrollY - inicio) / extra));
+    baralho.scrollLeft = p * max;
+  };
+  const medir = () => {
+    if (!baralho) return;
+    largura = innerWidth;
+    sec.style.paddingBottom = ''; wrap.style.position = ''; wrap.style.top = ''; baralho.style.scrollSnapType = '';
+    ativo = mq.matches && !rm.matches;
+    if (!ativo) return;
+    max = baralho.scrollWidth - baralho.clientWidth;
+    if (max <= 0) { ativo = false; return; }
+    extra = Math.round(max * 1.2);
+    const cab = (document.querySelector('.topo') || {}).offsetHeight || 0;
+    const topo = Math.min(cab + 8, innerHeight - wrap.offsetHeight - 12);
+    const r = wrap.getBoundingClientRect();
+    inicio = r.top + scrollY - topo;
+    sec.style.paddingBottom = (parseFloat(getComputedStyle(sec).paddingBottom) + extra) + 'px';
+    wrap.style.position = 'sticky'; wrap.style.top = topo + 'px';
+    baralho.style.scrollSnapType = 'none';
+    mover();
+  };
+  addEventListener('scroll', () => requestAnimationFrame(mover), { passive: true });
+  addEventListener('resize', () => { if (innerWidth !== largura) medir(); });
+  addEventListener('load', medir);
+  medir();
+}
 </script>
 </body>
 </html>
