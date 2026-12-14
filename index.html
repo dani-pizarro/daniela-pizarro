@@ -451,6 +451,20 @@ p + p{margin-top:16px}
 /* idades: a frase entra pela direita depois do número */
 .js .idade__texto.rv{transform:translateX(40px);transition-delay:.25s}
 .js .idade__texto.rv.in{transform:none}
+/* 14/12: cada idade aparece de forma diferente (a posição não muda) */
+/* 43: o número surge do desfoque e assenta; a frase sobe de baixo */
+.js .idade:nth-child(2) .idade__num span{transform:none;opacity:0;filter:blur(14px);scale:1.18;transition:opacity 1.2s var(--ease),filter 1.2s var(--ease),scale 1.5s var(--ease)}
+.js .idade.in:nth-child(2) .idade__num span{opacity:1;filter:none;scale:1}
+.js .idade:nth-child(2) .idade__texto.rv{transform:translateY(36px);transition-delay:.45s}
+/* 45: o número desliza da esquerda por trás da máscara; a frase aparece devagar, só com desfoque */
+.js .idade:nth-child(3) .idade__num span{transform:translateX(-110%);transition:transform 1.3s var(--ease-io)}
+.js .idade.in:nth-child(3) .idade__num span{transform:none}
+.js .idade:nth-child(3) .idade__texto.rv{transform:none;transition-delay:.7s;transition-duration:1.4s}
+/* Hoje: as letras aproximam-se umas das outras; a frase desce suavemente */
+.js .idade:nth-child(4) .idade__num span{transform:none;opacity:0;letter-spacing:.35em;transition:opacity 1.4s var(--ease),letter-spacing 1.6s var(--ease-io)}
+.js .idade.in:nth-child(4) .idade__num span{opacity:1;letter-spacing:-.04em}
+.js .idade:nth-child(4) .idade__texto.rv{transform:translateY(-24px);transition-delay:.6s}
+.js .idade.in .idade__texto.rv.in{transform:none}
 /* cartas: são dadas como um baralho, saem todas do meio e abrem em leque */
 @media (min-width:1101px){
   .js .carta.rv{filter:none;transform:translate(var(--dx),70px) rotate(var(--rot));transition:opacity .6s var(--ease),transform 1.2s cubic-bezier(.2,.85,.25,1);transition-delay:calc(var(--i,0) * 110ms)}
@@ -690,7 +704,6 @@ p + p{margin-top:16px}
       <div class="sec-cab sec-cab--centro">
         <p class="eyebrow rv">Como posso ajudar</p>
         <h2 class="tit">Escolhe o acompanhamento <em>certo para ti</em></h2>
-        <p class="lead rv">Todos começam com uma conversa gratuita de 30 minutos.</p>
       </div>
       <!-- Serviços como cartas Points of You (10/12): a pessoa vira a carta para ler. Imagens 3:4 PENDENTES: pôr <img src="assets/img/servico-X.webp" alt="" width="900" height="1200" loading="lazy"> dentro de .carta__img -->
       <p class="cartas__instr rv">Escolhe uma carta e vira-a.</p>
