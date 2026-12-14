@@ -309,6 +309,8 @@ p + p{margin-top:16px}
 .idade__texto .idade__lema{font-style:italic;font-weight:600;font-size:clamp(1.4rem,2.3vw,2rem);color:var(--acento);max-width:16ch}
 .idade__foto{margin-top:28px;width:min(100%,360px);aspect-ratio:4/5;object-fit:cover;border-radius:4px}
 @media (max-width:760px){.idade{grid-template-columns:1fr;min-height:0}}
+/* 14/12: o número com paralaxe nunca passa as linhas de cima e de baixo */
+.idade{overflow:hidden}
 
 /* ---------- Serviços: linhas largas; ao passar, a cor da linha varre por baixo ---------- */
 /* Bloco das 4 dimensões APROVADO (10/12): layout, cores e animação não mexer; a letra passou a Montserrat com o resto do site (pedido dele, 10/12) */
@@ -493,6 +495,7 @@ p + p{margin-top:16px}
 @supports (animation-timeline:view()){
   .idade__num{animation:flutuar linear both;animation-timeline:view();animation-range:cover}
   @keyframes flutuar{from{translate:0 50px}to{translate:0 -50px}}
+  @media (max-width:760px){@keyframes flutuar{from{translate:0 24px}to{translate:0 -24px}}}
   .sobre__foto img{animation:deslizar linear both;animation-timeline:view();animation-range:cover;scale:1.08}
   @keyframes deslizar{from{translate:0 -4%}to{translate:0 4%}}
 }
