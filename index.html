@@ -94,6 +94,8 @@ p + p{margin-top:16px}
 #sobre{--antes:var(--nevoa)}
 #faq{--antes:var(--girassol)}
 .sec--nevoa{background:var(--nevoa)}
+/* 14/12: Método passou a creme; separação para o Sobre com linha fina à largura do conteúdo */
+#sobre::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(calc(100% - 2 * var(--pad)),calc(var(--max) - 2 * var(--pad)));height:1px;background:var(--linha)}
 .sec--escura{background:var(--tinta);color:rgba(255,255,255,.8)}
 .sec--escura h2,.sec--escura h3{color:#fff}
 .sec--escura h2 em{color:var(--acento-claro)}
@@ -511,10 +513,10 @@ p + p{margin-top:16px}
 <nav class="menu" id="menu" aria-label="Menu">
   <button class="menu__fechar" id="fecharMenu" aria-label="Fechar menu">×</button>
   <ol>
-    <li><a href="#visao" style="--k:0">Visão</a></li>
-    <li><a href="#metodo" style="--k:1">Método Cuida-te</a></li>
-    <li><a href="#sobre" style="--k:2">Sobre</a></li>
-    <li><a href="#servicos" style="--k:3">Como posso ajudar</a></li>
+    <li><a href="#inicio" style="--k:0">Início</a></li>
+    <li><a href="#sobre" style="--k:1">Sobre Mim</a></li>
+    <li><a href="#metodo" style="--k:2">Método Cuida-te</a></li>
+    <li><a href="#servicos" style="--k:3">Como Posso Ajudar</a></li>
     <li><a href="#contacto" style="--k:4">Contacto</a></li>
   </ol>
   <a class="btn" data-wa="menu" href="#">Marcar conversa gratuita <span class="seta">→</span></a>
@@ -546,7 +548,7 @@ p + p{margin-top:16px}
   <section class="sec" id="visao">
     <div class="wrap">
       <p class="eyebrow rv">A minha visão</p>
-      <blockquote class="manifesto" id="manifesto" style="margin-top:28px">Cuidar de ti não é uma recompensa nem algo para quando sobra tempo. É&nbsp;uma <em>escolha consciente.</em></blockquote>
+      <blockquote class="manifesto" id="manifesto" style="margin-top:28px">Não é uma recompensa nem algo para quando sobra tempo. Cuidar de ti é uma <em>escolha consciente.</em></blockquote>
     </div>
   </section>
 
@@ -560,21 +562,21 @@ p + p{margin-top:16px}
       <!-- Espelho (10/12): frases na voz de quem visita; toca em "sou eu" e, no fim, aparece o convite -->
       <p class="espelho__instr rv">Toca nas frases em que te reconheces.</p>
       <ul class="espelho" id="espelho">
-        <li class="rv"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:#F28A63"><span class="espelho__txt">“Já não sei bem quem sou nesta fase da minha vida.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
+        <li class="rv"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:#F28A63"><span class="espelho__txt">“Já não me reconheço como antes.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
         <li class="rv" style="--i:1"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:var(--valor)"><span class="espelho__txt">“Perdi a confiança que tinha em mim.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
         <li class="rv" style="--i:2"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:#8CC5A5"><span class="espelho__txt">“Cuido de todos, menos de mim.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
         <li class="rv" style="--i:3"><button type="button" class="espelho__frase" aria-pressed="false" style="--c:var(--acento-claro)"><span class="espelho__txt">“Passei os 40 e quero começar um novo capítulo.”</span><span class="espelho__eu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sou eu</span></button></li>
       </ul>
       <div class="espelho__fim" id="espelhoFim" aria-live="polite"><div>
         <p class="espelho__conta" id="espelhoConta"></p>
-        <p class="espelho__frase-fim">Não precisas de ter tudo resolvido para começar.</p>
+        <p class="espelho__frase-fim">O primeiro passo é uma conversa.</p>
         <a class="btn" data-wa="espelho" href="#">Quero marcar a minha conversa gratuita <span class="seta">→</span></a>
       </div></div>
     </div>
   </section>
 
   <!-- MÉTODO -->
-  <section class="sec sec--nevoa" id="metodo">
+  <section class="sec" id="metodo">
     <div class="wrap">
       <div class="sec-cab">
         <p class="eyebrow rv">Método Cuida-te</p>
@@ -779,7 +781,7 @@ p + p{margin-top:16px}
         </article>
         <article class="passo rv" style="--i:1">
           <h3>Conversa de 30 minutos</h3>
-          <p>Para perceber o teu pedido e as tuas expectativas e escolher o acompanhamento certo para ti.</p>
+          <p>Para perceber o teu pedido e as tuas expectativas e encontrarmos juntas o caminho que faz sentido para ti.</p>
           <div class="passo__acao">
             <a class="btn" data-wa="conversa" href="#">Quero marcar a minha conversa <span class="seta">→</span></a>
           </div>
