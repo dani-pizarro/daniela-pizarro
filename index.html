@@ -232,6 +232,16 @@ p + p{margin-top:16px}
 #visao .visao__assina{margin:clamp(28px,3vw,40px) auto 0;max-width:none;font:500 .72rem/1.6 var(--f-corpo);letter-spacing:3px;text-transform:uppercase;color:var(--texto-suave)}
 #visao .manifesto{margin-inline:auto;max-width:24ch;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.28;text-wrap:balance}
 .manifesto em{font-style:normal;font-weight:400;color:var(--acento-escuro)}
+/* Visão em verde-salva (15/12): bloco de cor cheia para dar vida logo a seguir ao topo.
+   Letra branca a 400 (texto grande, 3:1), remate em petróleo, sombra das folhas em verde escuro. */
+#visao{background:var(--equilibrio);color:#fff}
+#visao .manifesto{color:#fff;font-weight:400}
+#visao .manifesto em{color:var(--tinta);font-weight:500}
+.js #visao .manifesto .p{opacity:.3}
+.js #visao .manifesto .p.aceso{opacity:1}
+#visao .visao__assina{color:rgba(255,255,255,.85)}
+#visao .visao__ramo{color:#1E3433;fill:#1E3433;opacity:.2}
+#visao .visao__ramo--b{opacity:.12}
 
 /* ---------- Para quem é: frases grandes, cada número na cor de uma dimensão ---------- */
 /* Espelho: cada frase é um botão "sou eu"; ao tocar, ganha a cor da dimensão */
