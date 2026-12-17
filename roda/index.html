@@ -102,7 +102,7 @@ p{max-width:60ch;text-wrap:pretty}
 .qcab .eyebrow{transition:color .3s}
 .qconta{font-size:.84rem;color:var(--suave);font-variant-numeric:tabular-nums}
 .prog{height:3px;background:var(--linha);border-radius:2px;overflow:hidden;margin:12px 0 30px}
-.prog i{display:block;height:100%;width:0;transition:width .4s var(--ease),background .4s}
+.prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease),background .4s}
 .mini{display:block;width:110px;height:110px;margin:0 auto 22px}
 .q{font-size:clamp(1.35rem,2.6vw,1.8rem);min-height:3.6em;margin-bottom:26px}
 .opts{border-top:1px solid var(--linha)}
@@ -138,7 +138,7 @@ p{max-width:60ch;text-wrap:pretty}
 .barras{display:grid;gap:14px;margin-bottom:22px}
 .barra{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.4em;gap:14px;align-items:center;font-size:.92rem;font-weight:400}
 .barra .t{height:6px;background:var(--linha);border-radius:3px;overflow:hidden}
-.barra .t i{display:block;height:100%;border-radius:3px;width:0;transition:width 1s var(--ease)}
+.barra .t i{display:block;height:100%;border-radius:3px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
 .barra b{text-align:right;font-variant-numeric:tabular-nums}
 .delta{border-left:3px solid var(--linha-forte);padding:6px 0 6px 16px;margin-bottom:8px;font-size:.9rem;color:var(--suave)}
 .delta .sobe{color:#2F6E4E;font-weight:500}.delta .desce{color:var(--acento-escuro);font-weight:500}
@@ -168,8 +168,8 @@ p{max-width:60ch;text-wrap:pretty}
 .tensao .pequeno{margin-top:12px}
 
 .itens{border-top:1px solid var(--linha)}
-.item{padding:18px 0 18px 18px;border-bottom:1px solid var(--linha);position:relative}
-.item::before{content:"";position:absolute;left:0;top:20px;bottom:20px;width:3px;border-radius:2px;background:var(--pc)}
+.item{padding:18px 0 18px 26px;border-bottom:1px solid var(--linha);position:relative}
+.item::before{content:"";position:absolute;left:0;top:27px;width:14px;height:3px;border-radius:2px;background:var(--pc)}
 .item .s{font:500 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--suave)}
 .item p{margin-top:4px}
 .item .pergunta{font-weight:400;color:var(--tinta)}
@@ -177,7 +177,7 @@ p{max-width:60ch;text-wrap:pretty}
 .vazio{font-style:italic;color:var(--suave);padding:16px 0}
 .sub{margin-top:36px}
 
-.foco{background:var(--nevoa);border-top:4px solid var(--pc);border-radius:0 0 4px 4px;padding:clamp(22px,4vw,36px);margin-bottom:34px}
+.foco{background:var(--nevoa);border-top:4px solid var(--pc);border-radius:0;padding:clamp(22px,4vw,36px);margin-bottom:34px}
 .foco h3{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:10px 0 12px;display:flex;align-items:center;gap:14px}
 .foco h3 .traco{width:28px;height:4px}
 .foco .forca{margin-top:14px;font-size:.92rem;color:var(--suave)}
@@ -530,7 +530,7 @@ function pergunta(){
   const pi=Math.floor(qi/3),p=P[pi];
   $('qPilar').innerHTML=`<span class="traco" style="background:${p.c};margin-right:10px;vertical-align:middle"></span>${p.k}`;
   $('qConta').textContent=String(qi+1).padStart(2,'0')+' / 12';
-  $('qBarra').style.width=(qi/12*100)+'%';$('qBarra').style.background=p.c;
+  $('qBarra').style.transform=`scaleX(${qi/12})`;$('qBarra').style.background=p.c;
   $('qTexto').textContent=p.q[qi%3];
   $('opts').innerHTML=SC.map((s,i)=>`<button class="opt${resp[qi]==i+1?' sel':''}" role="radio" aria-checked="${resp[qi]==i+1}" data-v="${i+1}" style="--pc:${p.c}"><span class="n">0${i+1}</span>${s}</button>`).join('');
   $('voltar').style.visibility=qi?'visible':'hidden';
@@ -604,8 +604,8 @@ function mostraRes(r){
   $('resData').textContent='Feita a '+fmt(r.date);
   $('resTitulo').innerHTML=nomeSessao?`${esc(nomeSessao)}, esta é a tua Roda <em>Cuida-te</em>`:'A tua Roda <em>Cuida-te</em>';
   $('kpis').innerHTML=`<div class="kpi"><b>${Math.round(media/5*100)}%</b><span>Índice Cuida-te</span></div><div class="kpi"><b>${amp<1?'Equilibrada':amp<2?'Desigual':'Muito desigual'}</b><span>Harmonia da roda (diferença de ${amp.toFixed(1)} pontos)</span></div>`;
-  $('barras').innerHTML=P.map((q,i)=>`<div class="barra"><span>${q.k}</span><div class="t"><i style="background:${q.c}" data-w="${v[i]/5*100}"></i></div><b>${v[i].toFixed(1)}</b></div>`).join('');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>$('barras').querySelectorAll('i').forEach(i=>i.style.width=i.dataset.w+'%')));
+  $('barras').innerHTML=P.map((q,i)=>`<div class="barra"><span>${q.k}</span><div class="t"><i style="background:${q.c}" data-w="${v[i]/5}"></i></div><b>${v[i].toFixed(1)}</b></div>`).join('');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('barras').querySelectorAll('i').forEach(i=>i.style.transform=`scaleX(${i.dataset.w})`)));
   if(r.prev){
     const d=P.map((q,i)=>{const x=v[i]-r.prev.vals[i];return `${q.k} <span class="${x>=0.05?'sobe':x<=-0.05?'desce':''}">${x>0?'+':''}${x.toFixed(1)}</span>`});
     $('delta').hidden=false;$('delta').innerHTML=`Desde a tua roda de ${fmt(r.prev.date)}: ${d.join(' · ')}`;
