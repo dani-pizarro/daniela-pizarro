@@ -17,7 +17,7 @@
    as 4 cores das dimensões só na Roda e nos marcadores. Sem enfeites: tipografia, cor chapada e filetes. */
 :root{
   --papel:#FDF7EF;--nevoa:#F8ECE2;--branco:#fff;
-  --tinta:#26403F;--tinta-2:#1E3433;--suave:#5A6B6A;
+  --tinta:#26403F;--tinta-2:#1E3433;--suave:#4A5B5A;
   --acento:#E8643A;--acento-escuro:#B5441F;--acento-claro:#F7CDB8;
   --linha:rgba(38,64,63,.16);--linha-forte:rgba(38,64,63,.32);
   --identidade:#E8643A;--valor:#F4B63F;--equilibrio:#5FA37F;--proposito:#26403F;
@@ -27,7 +27,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{font:300 15.5px/1.75 var(--f);color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font:400 15.5px/1.75 var(--f);color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 strong,b{font-weight:500}
 button,input,textarea{font:inherit;color:inherit}
@@ -104,11 +104,11 @@ p{max-width:60ch;text-wrap:pretty}
 .prog{height:3px;background:var(--linha);border-radius:2px;overflow:hidden;margin:12px 0 30px}
 .prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease),background .4s}
 .mini{display:block;width:110px;height:110px;margin:0 auto 22px}
-.q{font-size:clamp(1.35rem,2.6vw,1.8rem);min-height:3.6em;margin-bottom:26px}
+.q{font-size:clamp(1.35rem,2.6vw,1.8rem);min-height:3.6em;margin-bottom:26px;text-wrap:pretty}
 .opts{border-top:1px solid var(--linha)}
 .opt{width:100%;display:flex;align-items:center;gap:18px;min-height:58px;padding:14px 16px 14px 14px;border-bottom:1px solid var(--linha);text-align:left;font-size:1rem;font-weight:400;position:relative;transition:background .25s}
 .opt::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:3px;background:var(--pc);transform:scaleY(0);transition:transform .3s var(--ease)}
-.opt:hover{background:var(--nevoa)}
+@media (hover:hover){.opt:hover{background:var(--nevoa)}}
 .opt .n{flex:none;width:2.2em;font-size:.76rem;font-weight:500;letter-spacing:1px;color:var(--suave);font-variant-numeric:tabular-nums}
 .opt.sel{background:var(--nevoa)}
 .opt.sel::before{transform:scaleY(1)}
@@ -124,6 +124,18 @@ p{max-width:60ch;text-wrap:pretty}
 .erro{display:block;min-height:1.2em;margin-top:4px;font-size:.8rem;color:var(--acento-escuro)}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;color:var(--suave);line-height:1.6;cursor:pointer}
 .consent input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--tinta)}
+.tel{position:relative;display:flex}
+.tel input{border-radius:0 4px 4px 0}
+.tel__pais{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 12px 0 14px;border:1px solid var(--linha-forte);border-right:0;border-radius:4px 0 0 4px;background:var(--branco);font-size:.95rem;font-weight:500;color:var(--tinta);font-variant-numeric:tabular-nums}
+@media (hover:hover){.tel__pais:hover{background:var(--nevoa)}}
+.tel__flag svg,.tel__lista svg{display:block;width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px rgba(38,64,63,.14)}
+.tel__seta{width:10px;height:7px;color:var(--suave)}
+.tel__lista{position:absolute;z-index:10;top:calc(100% + 6px);left:0;width:min(100%,330px);max-height:320px;overflow:auto;list-style:none;background:var(--branco);border:1px solid var(--linha-forte);border-radius:6px;box-shadow:0 12px 32px rgba(38,64,63,.14);padding:6px 0}
+.tel__lista button{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;text-align:left;font-size:.92rem}
+.tel__lista button:hover,.tel__lista button:focus-visible{background:var(--nevoa);outline:none}
+.tel__lista button[aria-selected=true]{font-weight:600}
+.tel__lista .cod{margin-left:auto;color:var(--suave);font-variant-numeric:tabular-nums}
+.tel__nota{margin-top:6px;padding:10px 14px 6px;border-top:1px solid var(--linha);font-size:.78rem;line-height:1.5;color:var(--suave)}
 .mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
 /* Resultado */
@@ -134,7 +146,7 @@ p{max-width:60ch;text-wrap:pretty}
 .kpi{padding:20px 4px}
 .kpi + .kpi{border-left:1px solid var(--linha);padding-left:clamp(16px,3vw,28px)}
 .kpi b{display:block;font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:500;letter-spacing:-.02em;line-height:1.1}
-.kpi span{font-size:.82rem;color:var(--suave)}
+.kpi span{display:block;margin-top:6px;font-size:.82rem;line-height:1.5;color:var(--suave)}
 .barras{display:grid;gap:14px;margin-bottom:22px}
 .barra{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.4em;gap:14px;align-items:center;font-size:.92rem;font-weight:400}
 .barra .t{height:6px;background:var(--linha);border-radius:3px;overflow:hidden}
@@ -144,7 +156,7 @@ p{max-width:60ch;text-wrap:pretty}
 .delta .sobe{color:#2F6E4E;font-weight:500}.delta .desce{color:var(--acento-escuro);font-weight:500}
 .salto{position:sticky;top:61px;z-index:5;background:var(--papel);display:flex;gap:clamp(18px,3vw,32px);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--linha);margin:34px 0 40px}
 .salto::-webkit-scrollbar{display:none}
-.salto button{flex:none;min-height:46px;font:500 .7rem/1 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--suave);position:relative}
+.salto button{flex:none;min-height:48px;font:500 .72rem/1 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--tinta);position:relative}
 .salto button:hover{color:var(--tinta)}
 @media (max-width:560px){.salto{top:53px}}
 .bloco{margin:0 0 clamp(48px,7vw,72px);scroll-margin-top:130px}
@@ -163,36 +175,51 @@ p{max-width:60ch;text-wrap:pretty}
 .tensao{border-top:1px solid var(--linha);padding-top:18px}
 .tensao-linha{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 16px;font-weight:500}
 .tensao-linha .ponto{display:inline-flex;align-items:center;gap:8px}
-.tensao-linha i{flex:1 1 40px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a),var(--b))}
+.tensao-linha i{flex:1 1 40px;height:1px;background:var(--linha-forte)}
 .tensao p{font-size:1rem}
 .tensao .pequeno{margin-top:12px}
 
-.itens{border-top:1px solid var(--linha)}
-.item{padding:18px 0 18px 26px;border-bottom:1px solid var(--linha);position:relative}
-.item::before{content:"";position:absolute;left:0;top:27px;width:14px;height:3px;border-radius:2px;background:var(--pc)}
-.item .s{font:500 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--suave)}
-.item p{margin-top:4px}
-.item .pergunta{font-weight:400;color:var(--tinta)}
-.item .gesto{font-size:.92rem}
+.itens{display:grid;gap:14px}
+#detAlto{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.item{background:var(--branco);border:1px solid var(--linha);border-radius:6px;padding:20px 22px}
+.item__topo{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.item__pilar{display:inline-flex;align-items:center;gap:10px;font:500 .72rem/1.4 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--tinta)}
+.item__resp{display:inline-flex;align-items:center;gap:10px;font-size:.84rem;font-weight:500;color:var(--tinta)}
+.escala{display:inline-flex;gap:4px}
+.escala i{width:8px;height:8px;border-radius:50%;background:rgba(38,64,63,.14)}
+.escala i.on{background:var(--pc)}
+.item__pergunta{font-size:1.06rem;font-weight:500;line-height:1.5;color:var(--tinta)}
+.item__leitura{margin-top:8px;color:var(--suave)}
+.item__gesto{margin-top:16px;padding:14px 16px;background:var(--nevoa);border-radius:4px;color:var(--tinta)}
+.item__gesto span{display:block;font:600 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--acento-escuro);margin-bottom:2px}
 .vazio{font-style:italic;color:var(--suave);padding:16px 0}
-.sub{margin-top:36px}
+.sub{margin-top:44px}
 
-.foco{background:var(--nevoa);border-top:4px solid var(--pc);border-radius:0;padding:clamp(22px,4vw,36px);margin-bottom:34px}
-.foco h3{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:10px 0 12px;display:flex;align-items:center;gap:14px}
-.foco h3 .traco{width:28px;height:4px}
+.foco{background:var(--nevoa);border-top:4px solid var(--pc);padding:clamp(22px,4vw,36px);margin-bottom:44px}
+.foco h3{font-size:clamp(1.6rem,3.2vw,2.2rem);margin:10px 0 12px}
+.foco p{color:var(--tinta)}
 .foco .forca{margin-top:14px;font-size:.92rem;color:var(--suave)}
-.ritual{margin-bottom:38px}
-.ritual h4{font-size:1.1rem;font-weight:500;letter-spacing:-.01em;margin-bottom:2px}
-.ritual > .pequeno{margin-bottom:12px}
-.dia{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--linha);cursor:pointer}
-.dia:last-child{border-bottom:1px solid var(--linha)}
-.dia input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:var(--tinta)}
-.dia small{display:block;font:500 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--suave)}
+.ritual{margin-bottom:48px}
+.ritual h4{font-size:clamp(1.2rem,2vw,1.4rem);font-weight:500;letter-spacing:-.015em;margin:10px 0 4px}
+.ritual > .pequeno{margin-bottom:18px}
+#dias{display:grid;gap:10px}
+.dia{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--branco);border:1px solid var(--linha);border-radius:6px;cursor:pointer;transition:background .25s,border-color .25s}
+@media (hover:hover){.dia:hover{border-color:var(--linha-forte)}}
+.dia input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin-top:1px;border:1.5px solid var(--linha-forte);border-radius:50%;background:var(--branco) center/12px no-repeat;cursor:pointer;transition:background-color .25s,border-color .25s}
+.dia input:checked{background-color:var(--pc);border-color:var(--pc);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E")}
+.dia input:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.dia small{display:block;font:600 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--acento-escuro)}
+.dia .txt{color:var(--tinta)}
+.dia.feito{background:var(--nevoa)}
 .dia.feito .txt{text-decoration:line-through;opacity:.55}
-.semana{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--linha)}
-.semana:last-child{border-bottom:1px solid var(--linha)}
-.semana b{font-size:.9rem}
-.semana small{display:block;font:500 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--suave)}
+#semanas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:620px){#semanas{grid-template-columns:1fr}}
+.semana{background:var(--branco);border:1px solid var(--linha);border-radius:6px;padding:18px 20px}
+.semana__n{display:block;font:600 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--acento-escuro)}
+.semana h5{font-size:1.1rem;font-weight:500;letter-spacing:-.01em;color:var(--tinta);margin:4px 0 6px}
+.semana p{color:var(--suave);font-size:.95rem}
+.escrita{background:var(--branco);border:1px solid var(--linha);border-radius:6px;padding:clamp(20px,4vw,30px)}
+.escrita h4{margin-top:10px}
 .escrita label{display:block;font-weight:500;font-size:.92rem;margin:16px 0 6px}
 textarea{width:100%;min-height:96px;padding:12px 14px;border:1px solid var(--linha-forte);border-radius:4px;background:var(--branco);font-size:.98rem;font-weight:400;line-height:1.6;resize:vertical}
 textarea:focus{outline:none;border-color:var(--tinta)}
@@ -200,7 +227,9 @@ textarea:focus{outline:none;border-color:var(--tinta)}
 .convite{background:var(--tinta);color:rgba(255,255,255,.8);border-radius:4px;padding:clamp(28px,5vw,48px);text-align:center}
 .convite h3{color:#fff;font-size:clamp(1.4rem,2.6vw,1.8rem);margin-bottom:10px}
 .convite p{margin:0 auto 22px}
-.convite .contactos{font-size:.92rem;margin-bottom:24px}
+.convite .contactos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:.92rem;margin:20px auto 0}
+.convite .contactos a{white-space:nowrap}
+.acoes-fim .btn--pequeno{padding:12px 18px;letter-spacing:1.5px}
 .convite .contactos a{color:#fff}
 .convite .btn{background:#fff;color:var(--tinta);border-color:#fff}
 .convite .btn:hover{color:#fff;border-color:var(--acento-escuro)}
@@ -209,15 +238,30 @@ textarea:focus{outline:none;border-color:var(--tinta)}
 .acoes-fim{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 
 /* Diário */
-.frase{background:var(--tinta);color:#fff;border-radius:4px;padding:clamp(26px,5vw,44px);margin:26px 0 34px}
-.frase p{font-style:italic;font-weight:300;font-size:clamp(1.25rem,2.8vw,1.7rem);line-height:1.4;margin-bottom:12px}
-.frase small{font:500 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--acento-claro)}
-.diario-form{display:grid;gap:24px}
-.diario-form > div > label,.diario-form .rot{display:block;font-weight:500;font-size:.95rem;margin-bottom:10px}
+.frase{text-align:center;padding:clamp(28px,5vw,44px) 0;margin:22px 0 30px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.frase p{font-style:italic;font-weight:300;font-size:clamp(1.3rem,2.8vw,1.75rem);line-height:1.45;color:var(--tinta);margin:0 auto 12px;max-width:26ch}
+.frase small{font:600 .66rem/1.6 var(--f);letter-spacing:2px;text-transform:uppercase;color:var(--acento-escuro)}
+.diario-form{display:grid;background:var(--branco);border:1px solid var(--linha);border-radius:6px;padding:4px clamp(20px,4vw,34px) clamp(22px,4vw,30px);counter-reset:passo}
+.diario-form > div{padding:22px 0;border-bottom:1px solid var(--linha)}
+.diario-form > div:last-child{border-bottom:0;padding-bottom:0}
+.diario-form .rot{display:flex;align-items:baseline;gap:12px;font-weight:500;font-size:1rem;margin-bottom:14px;color:var(--tinta)}
+.diario-form > div:not(:last-child) .rot::before{counter-increment:passo;content:counter(passo,decimal-leading-zero);font:600 .7rem/1 var(--f);letter-spacing:1px;color:var(--acento-escuro)}
+.diario-form textarea{background:var(--papel);border-color:var(--linha)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--linha-forte);font-size:.86rem;font-weight:400;display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s,border-color .25s}
-.chip:hover{border-color:var(--tinta)}
-.chip.sel{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.chip{min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--linha-forte);font-size:.86rem;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .25s,color .25s,border-color .25s}
+@media (hover:hover){.chip:hover{border-color:var(--tinta)}}
+#energia{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--linha-forte);border-radius:999px;overflow:hidden}
+#energia .chip{border:0;border-radius:0;padding:8px 4px;font-size:.82rem;text-align:center}
+#energia .chip + .chip{border-left:1px solid var(--linha)}
+#energia .chip.sel{background:var(--tinta);color:#fff}
+@media (max-width:520px){#energia{border-radius:6px}#energia .chip{font-size:.74rem;min-height:52px}}
+#pilarChips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:620px){#pilarChips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#pilarChips .chip{flex-direction:column;align-items:flex-start;gap:10px;border-radius:6px;padding:14px 16px;min-height:72px;font-size:.92rem;border-color:var(--linha)}
+#pilarChips .chip .traco{width:22px}
+#pilarChips .chip.sel{background:var(--nevoa);border-color:var(--tinta);font-weight:600}
+.diario-form .btn{width:100%}
+@media (min-width:621px){.diario-form .btn{width:auto}}
 .registo{margin-top:48px}
 .registo h3{margin-bottom:8px}
 .entrada{padding:14px 0;border-top:1px solid var(--linha)}
@@ -229,6 +273,8 @@ textarea:focus{outline:none;border-color:var(--tinta)}
 .rodape{border-top:1px solid var(--linha);padding:34px var(--pad) 44px;text-align:center}
 .rodape .nome{font-weight:500;letter-spacing:-.01em}
 .rodape .marca{font-style:italic;color:var(--suave);margin:4px auto 18px}
+.apagar-link{min-height:44px;font-size:.82rem;color:var(--suave);text-decoration:underline;text-underline-offset:3px}
+.apagar-link:hover{color:var(--acento-escuro)}
 .apagar-pergunta{margin-top:14px}
 .apagar-pergunta p{margin:0 auto 12px;font-size:.86rem;color:var(--suave)}
 
@@ -294,7 +340,11 @@ textarea:focus{outline:none;border-color:var(--tinta)}
       </div>
       <div class="campo">
         <label for="fTel">Telemóvel</label>
-        <input id="fTel" name="telemovel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="912 345 678" required>
+        <div class="tel">
+          <button type="button" class="tel__pais" id="telPais" aria-haspopup="listbox" aria-expanded="false" aria-controls="telLista"><span class="tel__flag" id="telFlag"></span><span id="telCod">+351</span><svg class="tel__seta" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <input id="fTel" name="telemovel" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="18" placeholder="912 345 678" required>
+          <ul class="tel__lista" id="telLista" role="listbox" aria-label="Indicativo do país" hidden></ul>
+        </div>
         <span class="erro" id="eTel" aria-live="polite"></span>
       </div>
       <div class="mel" aria-hidden="true"><label for="fSite">Não preencher</label><input id="fSite" name="site" type="text" tabindex="-1" autocomplete="off"></div>
@@ -338,17 +388,20 @@ textarea:focus{outline:none;border-color:var(--tinta)}
       <span class="eyebrow">O teu plano em três horizontes</span>
       <div class="foco" id="foco" style="margin-top:16px"></div>
       <div class="ritual">
-        <h4>Esta semana: ritual de 7 dias</h4>
+        <span class="eyebrow">Esta semana</span>
+        <h4>Ritual de 7 dias</h4>
         <p class="pequeno">Um gesto pequeno por dia, marca à medida que o fazes</p>
         <div id="dias"></div>
       </div>
       <div class="ritual">
-        <h4>Este mês: 4 semanas</h4>
-        <p class="pequeno">Do observar ao integrar, no fim refaz a roda</p>
+        <span class="eyebrow">Este mês</span>
+        <h4>4 semanas, do observar ao integrar</h4>
+        <p class="pequeno">No fim, refaz a tua roda</p>
         <div id="semanas"></div>
       </div>
       <div class="ritual escrita">
-        <h4>Próximos 90 dias</h4>
+        <span class="eyebrow">Próximos 90 dias</span>
+        <h4>A tua intenção</h4>
         <label for="int90">A minha intenção para os próximos 90 dias</label>
         <textarea id="int90" maxlength="1500"></textarea>
         <label for="carta">Uma carta à mulher que serei daqui a 90 dias</label>
@@ -363,11 +416,11 @@ textarea:focus{outline:none;border-color:var(--tinta)}
       <h3>Queres ir mais fundo?</h3>
       <p>Numa sessão comigo olhamos para a tua roda com calma e desenhamos o próximo passo.</p>
       <div class="acoes-fim" style="margin-top:0">
-        <a class="btn" id="waRes" href="#" target="_blank" rel="noopener">Falar comigo no WhatsApp <span class="seta">→</span></a>
+        <a class="btn" id="waRes" href="#" target="_blank" rel="noopener">Falar no WhatsApp <span class="seta">→</span></a>
         <button class="btn btn--linha" id="copiarRes">Copiar o meu resultado</button>
       </div>
       <p class="pequeno" id="copiarMsg" aria-live="polite"></p>
-      <p class="contactos" style="margin:18px auto 0"><a class="link email-dani-link" href="#"></a> · <a class="link" href="tel:+351968847705">+351 968 847 705</a></p>
+      <p class="contactos"><a class="link email-dani-link" href="#"></a><a class="link" href="tel:+351968847705">+351 968 847 705</a></p>
     </div>
     <div class="acoes-fim">
       <button class="btn btn--linha btn--pequeno" id="refazer">Refazer a roda</button>
@@ -377,14 +430,14 @@ textarea:focus{outline:none;border-color:var(--tinta)}
 
   <!-- DIÁRIO -->
   <section class="vista" id="v-diario">
-    <span class="eyebrow">Diário Cuida-te</span>
+    <span class="eyebrow" id="diaHoje">Diário Cuida-te</span>
     <h2>Hoje <em>escolho-me</em></h2>
     <div class="frase"><p id="fraseDia"></p><small>Frase do dia · Cuida-te</small></div>
     <form class="diario-form" id="diarioForm">
-      <div><span class="rot">Como está a tua energia?</span><div class="chips" id="energia"></div></div>
-      <div><span class="rot">Que pilar queres cuidar hoje?</span><div class="chips" id="pilarChips"></div></div>
-      <div><label for="intencao">Hoje cuido de mim quando…</label><textarea id="intencao" maxlength="600" placeholder="…faço uma pausa de 10 minutos só para mim."></textarea></div>
-      <div><label for="grata">Uma coisa pela qual estou grata</label><textarea id="grata" maxlength="600" style="min-height:70px"></textarea></div>
+      <div><span class="rot" id="rotEnergia">Como está a tua energia?</span><div class="chips" id="energia" role="group" aria-labelledby="rotEnergia"></div></div>
+      <div><span class="rot" id="rotPilar">Que pilar queres cuidar hoje?</span><div class="chips" id="pilarChips" role="group" aria-labelledby="rotPilar"></div></div>
+      <div><label class="rot" for="intencao">Hoje cuido de mim quando…</label><textarea id="intencao" maxlength="600" placeholder="…faço uma pausa de 10 minutos só para mim."></textarea></div>
+      <div><label class="rot" for="grata">Uma coisa pela qual estou grata</label><textarea id="grata" maxlength="600" style="min-height:70px"></textarea></div>
       <div><button class="btn" type="submit">Guardar o meu dia</button><p class="pequeno" id="guardadoMsg" aria-live="polite" style="margin-top:10px"></p></div>
     </form>
     <div class="registo"><h3>Os teus últimos dias</h3><div id="registo"></div></div>
@@ -396,7 +449,7 @@ textarea:focus{outline:none;border-color:var(--tinta)}
   <p class="nome">Daniela Pizarro</p>
   <p class="pequeno" style="margin:2px auto 0">Life Coach · Método Cuida-te</p>
   <p class="marca">Cuidar de ti não é luxo, é estratégia</p>
-  <button class="btn btn--linha btn--pequeno" id="apagar">Recomeçar do zero</button>
+  <button class="apagar-link" id="apagar">Recomeçar do zero</button>
   <div class="apagar-pergunta" id="apagarPergunta" hidden>
     <p>Isto apaga a tua roda, o plano e o diário deste dispositivo. Queres continuar?</p>
     <button class="btn btn--pequeno" id="apagarSim">Sim, apagar</button>
@@ -419,12 +472,12 @@ const P=[
  {k:'Identidade',c:'var(--identidade)',hex:'#E8643A',sub:'Quem sou, para além dos papéis',
   q:['Sei quem sou para além dos papéis que desempenho (mãe, profissional, filha, companheira).','Reconheço-me e gosto da mulher que vejo ao espelho nesta fase da vida.','Tenho tempo e espaço, sem culpa, para estar a sós comigo.'],
   msg:'Talvez andes há muito tempo a ser tudo para todos e pouco para ti. Voltar a ti não é egoísmo: é o ponto de partida de tudo o resto.',
-  days:['Escreve 10 frases a começar por "Eu sou…" sem usar nenhum papel (mãe, mulher de…, profissional).','Reserva 15 minutos a sós, sem telemóvel. Só tu e um chá.','Recorda uma coisa que adoravas fazer aos 20 anos. Faz uma versão pequena dela hoje.','Olha-te ao espelho e diz em voz alta uma qualidade tua que não tem a ver com aparência.','Escolhe uma peça de roupa que te faça sentir tu própria e usa-a sem ocasião especial.','Pergunta a uma amiga: "O que vês em mim que eu talvez não veja?"','Escreve uma carta curta à mulher que és hoje, a agradecer-lhe o caminho.'],
+  days:['Escreve 10 frases a começar por “Eu sou…” sem usar nenhum papel (mãe, mulher de…, profissional).','Reserva 15 minutos a sós, sem telemóvel. Só tu e um chá.','Recorda uma coisa que adoravas fazer aos 20 anos. Faz uma versão pequena dela hoje.','Olha-te ao espelho e diz em voz alta uma qualidade tua que não tem a ver com aparência.','Escolhe uma peça de roupa que te faça sentir tu própria e usa-a sem ocasião especial.','Pergunta a uma amiga: “O que vês em mim que eu talvez não veja?”','Escreve uma carta curta à mulher que és hoje, a agradecer-lhe o caminho.'],
   r:'Se ninguém precisasse de ti hoje, quem escolherias ser?'},
  {k:'Valor',c:'var(--valor)',hex:'#F4B63F',sub:'Limites, autoestima, merecimento',
-  q:['Digo "não" sem culpa quando algo não me serve.','Reconheço o meu valor sem precisar da validação dos outros.','Coloco-me na minha própria lista de prioridades, e não no fim dela.'],
+  q:['Digo “não” sem culpa quando algo não me serve.','Reconheço o meu valor sem precisar da validação dos outros.','Coloco-me na minha própria lista de prioridades, e não no fim dela.'],
   msg:'Dás muito e talvez peças pouco. O teu valor não depende do quanto fazes pelos outros, e os teus limites são uma forma de respeito.',
-  days:['Lista 5 conquistas tuas dos últimos anos, por pequenas que pareçam.','Diz um "não" pequeno hoje, sem justificar demasiado.','Repara quantas vezes pedes desculpa sem razão. Troca uma por "obrigada".','Agenda uma coisa só para ti na agenda, com a mesma seriedade de uma reunião.','Aceita um elogio só com "obrigada". Sem diminuir, sem devolver.','Identifica uma relação ou tarefa que te drena. Escreve um limite possível.','Escreve: "Eu mereço…" e completa com 3 coisas.'],
+  days:['Lista 5 conquistas tuas dos últimos anos, por pequenas que pareçam.','Diz um “não” pequeno hoje, sem justificar demasiado.','Repara quantas vezes pedes desculpa sem razão. Troca uma por “obrigada”.','Agenda uma coisa só para ti na agenda, com a mesma seriedade de uma reunião.','Aceita um elogio só com “obrigada”. Sem diminuir, sem devolver.','Identifica uma relação ou tarefa que te drena. Escreve um limite possível.','Escreve: “Eu mereço…” e completa com 3 coisas.'],
   r:'O que mudaria na tua semana se te tratasses como tratas quem mais amas?'},
  {k:'Equilíbrio',c:'var(--equilibrio)',hex:'#5FA37F',sub:'Corpo, energia, descanso',
   q:['Durmo e descanso o suficiente para me sentir com energia.','Movimento o corpo de forma regular e com prazer.','Tenho formas de gerir o stress que funcionam mesmo para mim.'],
@@ -434,7 +487,7 @@ const P=[
  {k:'Propósito',c:'var(--proposito)',hex:'#26403F',sub:'Sentido, direção, futuro',
   q:['Sei o que me faz levantar de manhã com vontade.','As minhas escolhas do dia a dia estão alinhadas com o que valorizo.','Tenho um projeto ou um sonho que é só meu.'],
   msg:'Talvez estejas a questionar o caminho, e isso é um bom sinal. É a parte de ti que sabe que ainda há muito para viver com sentido.',
-  days:['Escreve 3 momentos da tua vida em que te sentiste realmente viva. O que têm em comum?','Lista os teus 5 valores mais importantes. Escolhe 1 para guiar o dia.','Imagina-te daqui a 5 anos, feliz. Descreve um dia normal dessa mulher.','Repara numa atividade em que perdes a noção do tempo.','Escreve um sonho que adiaste. Qual seria o primeiro passo mínimo?','Conversa com alguém que admiras sobre o que lhe dá sentido.','Escreve numa frase: "Nesta fase da vida, quero…"'],
+  days:['Escreve 3 momentos da tua vida em que te sentiste realmente viva. O que têm em comum?','Lista os teus 5 valores mais importantes. Escolhe 1 para guiar o dia.','Imagina-te daqui a 5 anos, feliz. Descreve um dia normal dessa mulher.','Repara numa atividade em que perdes a noção do tempo.','Escreve um sonho que adiaste. Qual seria o primeiro passo mínimo?','Conversa com alguém que admiras sobre o que lhe dá sentido.','Escreve numa frase: “Nesta fase da vida, quero…”'],
   r:'Que parte de ti está à espera de licença para começar?'}
 ];
 const SC=['Nada','Pouco','Às vezes','Bastante','Totalmente'];
@@ -460,26 +513,26 @@ function perfilDe(v){
 const TEN=[
  [null,'Sabes quem és, mas ainda não te dás o valor que mereces. Conheces os teus desejos e mesmo assim cedes. O passo seguinte é transformar autoconhecimento em limites.','Conheces-te bem, mas não estás a cuidar do corpo que te leva. Usa o que sabes sobre ti para criares rotinas de descanso que façam sentido para ti, e não para os outros.','Sabes quem és, mas ainda não sabes bem para onde queres ir. A tua identidade é a bússola: o propósito nasce daquilo que te faz sentir mais tu.'],
  ['Dás-te valor e sabes pôr limites, mas talvez ainda não saibas bem quem és para além disso. Usa essa autoestima para te permitires explorar, experimentar e redescobrir-te.',null,'Sabes que mereces, mas o corpo ainda não sente isso. Leva o teu valor para o dia a dia: sono, pausas e movimento são formas concretas de respeito próprio.','Tens autoestima e limites, mas falta-te uma direção que te entusiasme. Com essa base, podes arriscar sonhar sem medo de falhar.'],
- ['Cuidas do corpo, mas a pergunta "quem sou eu?" está por responder. A energia que tens é o recurso perfeito para te reencontrares.','O corpo está cuidado, mas a autoestima não acompanha. Repara: cuidas de ti por disciplina ou por amor-próprio? A diferença muda tudo.',null,'Tens energia, mas não sabes bem onde a pôr. É a altura ideal para canalizares essa vitalidade para um projeto que seja teu.'],
+ ['Cuidas do corpo, mas a pergunta “quem sou eu?” está por responder. A energia que tens é o recurso perfeito para te reencontrares.','O corpo está cuidado, mas a autoestima não acompanha. Repara: cuidas de ti por disciplina ou por amor-próprio? A diferença muda tudo.',null,'Tens energia, mas não sabes bem onde a pôr. É a altura ideal para canalizares essa vitalidade para um projeto que seja teu.'],
  ['Tens um propósito claro, mas corres o risco de te perderes nele. O que fazes começou a definir quem és. Lembra-te de quem és fora da missão.','Sabes para onde vais, mas deixas-te para trás pelo caminho. O teu propósito precisa de uma mulher inteira, não de uma mulher que se sacrifica.','Corres atrás de um sentido e esqueces o combustível. Sem descanso, o propósito transforma-se em cansaço. Abranda para chegares mais longe.',null]
 ];
 const QI=[
  ['Os teus papéis estão a ocupar o espaço da tua identidade.','Escreve 3 coisas que gostas em ti e que não dependem de ninguém.','Tens uma identidade própria, para além dos papéis.'],
  ['A relação com a tua imagem nesta fase pede gentileza.','Durante uma semana, troca uma crítica ao espelho por um agradecimento ao teu corpo.','Reconheces-te e gostas de quem vês.'],
  ['Falta-te tempo só teu, e a culpa pode estar a impedir-te.','Marca 20 minutos por semana na agenda, com o teu nome.','Proteges o teu tempo a sós.'],
- ['Dizer "não" ainda te custa muito.','Treina a frase: "Deixa-me pensar e depois respondo-te."','Sabes pôr limites.'],
+ ['Dizer “não” ainda te custa muito.','Treina a frase: “Deixa-me pensar e depois respondo-te.”','Sabes pôr limites.'],
  ['O teu valor está demasiado nas mãos dos outros.','Ao fim do dia, escreve uma coisa que fizeste bem, sem esperar que alguém repare.','O teu valor vem de dentro.'],
  ['Estás no fim da tua própria lista.','Antes de planear a semana dos outros, escreve primeiro o que é teu.','Pões-te na tua lista de prioridades.'],
  ['O descanso não está a ser suficiente.','Define uma hora fixa para desligar os ecrãs à noite.','Descansas o suficiente.'],
  ['O movimento tem ficado de fora, ou é feito por obrigação.','Escolhe um movimento que te dê prazer: dançar, caminhar, nadar.','Mexes-te com prazer.'],
  ['O stress está a acumular sem válvula de escape.','Experimenta 3 minutos de respiração lenta antes de cada refeição.','Tens ferramentas para gerir o stress.'],
- ['Falta-te vontade ao acordar.','Começa o dia com uma pergunta: "O que me daria alegria hoje?"','Acordas com vontade.'],
+ ['Falta-te vontade ao acordar.','Começa o dia com uma pergunta: “O que me daria alegria hoje?”','Acordas com vontade.'],
  ['Há distância entre o que valorizas e o que fazes.','Revê a agenda da semana: o que lá está reflete o que é importante para ti?','Vives de acordo com o que valorizas.'],
  ['Não tens um projeto ou sonho que seja só teu.','Escreve um sonho, por pequeno que seja, e guarda-o num sítio onde o vejas.','Tens um sonho só teu.']
 ];
 const WK=[
  ['Observa em que papéis passas mais horas e em quais te sentes mais tu.','Uma vez por semana, faz uma atividade só por prazer, nova ou antiga.'],
- ['Regista cada vez que dizes "sim" sem querer. Sem julgar, só repara.','Escolhe um limite e pratica-o todos os dias.'],
+ ['Regista cada vez que dizes “sim” sem querer. Sem julgar, só repara.','Escolhe um limite e pratica-o todos os dias.'],
  ['Observa o teu sono, a energia e o stress ao longo do dia.','Escolhe um hábito (sono, movimento ou pausa) e repete-o todos os dias.'],
  ['Escreve todos os dias um momento em que te sentiste viva.','Dá um passo mínimo, de 15 minutos, em direção a um sonho adiado.']
 ];
@@ -491,6 +544,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmt=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const n1=x=>x.toFixed(1).replace('.',',');
 const temaTexto=i=>i==1?'var(--tinta)':'#fff';
 
 document.querySelectorAll('.email-dani').forEach(e=>e.textContent=CFG.email);
@@ -506,7 +560,7 @@ function roda(svg,vals,rotulos){
   P.forEach((p,i)=>{
     h+=`<path d="${arco(R,ang[i][0]+1.5,ang[i][1]-1.5)}" fill="${p.c}" opacity=".1"/>`;
     const v=vals[i];if(v>0)h+=`<path d="${arco(Math.max(8,R*v/5),ang[i][0]+1.5,ang[i][1]-1.5)}" fill="${p.c}"/>`;
-    if(rotulos){const [lx,ly]=pt(R+22,(ang[i][0]+ang[i][1])/2);h+=`<text x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" text-anchor="${lx>cx?'start':'end'}" dominant-baseline="middle" font-family="Montserrat,Arial,sans-serif" font-size="12.5" font-weight="500" letter-spacing=".3" fill="#26403F">${p.k}${v>0&&rotulos==2?'  '+v.toFixed(1):''}</text>`}
+    if(rotulos){const [lx,ly]=pt(R+22,(ang[i][0]+ang[i][1])/2);h+=`<text x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" text-anchor="${lx>cx?'start':'end'}" dominant-baseline="middle" font-family="Montserrat,Arial,sans-serif" font-size="12.5" font-weight="500" letter-spacing=".3" fill="#26403F">${p.k}${v>0&&rotulos==2?'  '+n1(v):''}</text>`}
   });
   h+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#FDF7EF" stroke="#26403F" stroke-width="1.5"/>`;
   svg.setAttribute('viewBox',rotulos?'-78 -6 476 332':'0 0 320 320');
@@ -553,13 +607,44 @@ function terminar(){
 }
 
 /* ---------- Dados antes do resultado ---------- */
+/* Bandeiras simplificadas em SVG (sem imagens externas, por causa da CSP) */
+const BANDEIRA={
+ pt:'<rect width="12" height="20" fill="#046A38"/><rect x="12" width="18" height="20" fill="#DA291C"/><circle cx="12" cy="10" r="4.4" fill="#FFE900"/><rect x="10.3" y="7.9" width="3.4" height="4.2" rx=".8" fill="#DA291C"/><rect x="11.1" y="8.7" width="1.8" height="2.6" rx=".4" fill="#fff"/>',
+ br:'<rect width="30" height="20" fill="#009C3B"/><path d="M15 2.6L27.4 10 15 17.4 2.6 10z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.4" fill="#002776"/>',
+ es:'<rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/>',
+ fr:'<rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#002654"/><rect x="20" width="10" height="20" fill="#CE1126"/>',
+ ch:'<rect width="30" height="20" fill="#DA291C"/><rect x="13" y="4" width="4" height="12" fill="#fff"/><rect x="9" y="8" width="12" height="4" fill="#fff"/>',
+ lu:'<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#EA141D"/><rect y="13.33" width="30" height="6.67" fill="#51ADDA"/>',
+ gb:'<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.4"/>',
+ de:'<rect width="30" height="20" fill="#FFCE00"/><rect width="30" height="13.33" fill="#DD0000"/><rect width="30" height="6.67" fill="#000"/>',
+ ao:'<rect width="30" height="20" fill="#000"/><rect width="30" height="10" fill="#CC092F"/><circle cx="15" cy="10" r="3.4" fill="none" stroke="#FFCB00" stroke-width="1.2"/>',
+ cv:'<rect width="30" height="20" fill="#003893"/><rect y="11" width="30" height="3.4" fill="#fff"/><rect y="12" width="30" height="1.4" fill="#CF2027"/><circle cx="11" cy="12.7" r="4.3" fill="none" stroke="#F7D116" stroke-width="1" stroke-dasharray="1 1.6"/>',
+ mz:'<rect width="30" height="20" fill="#FCE100"/><rect width="30" height="13" fill="#fff"/><rect width="30" height="6" fill="#007168"/><rect y="7" width="30" height="6" fill="#000"/><path d="M0 0L11 10 0 20z" fill="#D21034"/>',
+ us:'<rect width="30" height="20" fill="#fff"/><path d="M0 1.54h30M0 4.62h30M0 7.69h30M0 10.77h30M0 13.85h30M0 16.92h30M0 20h30" stroke="#B22234" stroke-width="1.54"/><rect width="12" height="10.77" fill="#3C3B6E"/>'
+};
+const svgB=k=>`<svg viewBox="0 0 30 20" aria-hidden="true">${BANDEIRA[k]}</svg>`;
+const PAISES=[['pt','Portugal','+351'],['br','Brasil','+55'],['es','Espanha','+34'],['fr','França','+33'],['ch','Suíça','+41'],['lu','Luxemburgo','+352'],['gb','Reino Unido','+44'],['de','Alemanha','+49'],['ao','Angola','+244'],['cv','Cabo Verde','+238'],['mz','Moçambique','+258'],['us','Estados Unidos','+1']];
+let pais=PAISES[0];
+function poePais(p){pais=p;$('telFlag').innerHTML=svgB(p[0]);$('telCod').textContent=p[2];$('telPais').setAttribute('aria-label','Indicativo: '+p[1]+' '+p[2]);$('fTel').placeholder=p[0]=='pt'?'912 345 678':'Número de telemóvel'}
+$('telLista').innerHTML=PAISES.map((p,i)=>`<li role="none"><button type="button" role="option" data-i="${i}" aria-selected="${i==0}">${svgB(p[0])}<span>${p[1]}</span><span class="cod">${p[2]}</span></button></li>`).join('')+'<li class="tel__nota" role="none">Outro país? Escreve o número com o indicativo, por exemplo +33 6 12 34 56 78</li>';
+function abreLista(abre){$('telLista').hidden=!abre;$('telPais').setAttribute('aria-expanded',String(abre));if(abre){($('telLista').querySelector('[aria-selected=true]')||$('telLista').querySelector('button')).focus()}}
+$('telPais').onclick=()=>abreLista($('telLista').hidden);
+$('telLista').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('telLista').querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',String(x==b)));poePais(PAISES[+b.dataset.i]);abreLista(false);$('fTel').focus()});
+$('telLista').addEventListener('keydown',e=>{const bs=[...$('telLista').querySelectorAll('button')],i=bs.indexOf(document.activeElement);if(e.key=='ArrowDown'){e.preventDefault();bs[Math.min(i+1,bs.length-1)].focus()}else if(e.key=='ArrowUp'){e.preventDefault();bs[Math.max(i-1,0)].focus()}else if(e.key=='Escape'){abreLista(false);$('telPais').focus()}});
+document.addEventListener('click',e=>{if(!$('telLista').hidden&&!e.target.closest('.tel'))abreLista(false)});
+poePais(PAISES[0]);
 const reEmail=/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 function valida(){
-  const nome=$('fNome').value.trim().replace(/\s+/g,' '),email=$('fEmail').value.trim().toLowerCase(),tel=$('fTel').value.trim(),dig=tel.replace(/\D/g,'');
+  const nome=$('fNome').value.trim().replace(/\s+/g,' '),email=$('fEmail').value.trim().toLowerCase();
+  const bruto=$('fTel').value.trim(),dig=bruto.replace(/\D/g,''),intl=/^(\+|00)/.test(bruto);
+  let tel='',telOk=/^[+\d\s().-]+$/.test(bruto);
+  if(telOk&&intl){const d=bruto.startsWith('00')?dig.slice(2):dig;telOk=d.length>=8&&d.length<=15;tel='+'+d}
+  else if(telOk&&pais[0]=='pt'){telOk=dig.length==9;tel='+351 '+dig}
+  else if(telOk){telOk=dig.length>=6&&dig.length<=14;tel=pais[2]+' '+dig}
   const erros={
     Nome:nome.length<2?'Escreve o teu nome':'',
     Email:!reEmail.test(email)?'Confirma o teu e-mail':'',
-    Tel:(dig.length<9||dig.length>15||!/^\+?[\d\s().-]+$/.test(tel))?'Confirma o teu telemóvel':'',
+    Tel:telOk?'':'Confirma o teu telemóvel',
     Consent:!$('fConsent').checked?'Para continuar, aceita o uso dos dados':''
   };
   [['Nome','fNome'],['Email','fEmail'],['Tel','fTel']].forEach(([k,id])=>{$('e'+k).textContent=erros[k];$(id).setAttribute('aria-invalid',erros[k]?'true':'false')});
@@ -603,37 +688,37 @@ function mostraRes(r){
   roda($('rodaRes'),v,2);
   $('resData').textContent='Feita a '+fmt(r.date);
   $('resTitulo').innerHTML=nomeSessao?`${esc(nomeSessao)}, esta é a tua Roda <em>Cuida-te</em>`:'A tua Roda <em>Cuida-te</em>';
-  $('kpis').innerHTML=`<div class="kpi"><b>${Math.round(media/5*100)}%</b><span>Índice Cuida-te</span></div><div class="kpi"><b>${amp<1?'Equilibrada':amp<2?'Desigual':'Muito desigual'}</b><span>Harmonia da roda (diferença de ${amp.toFixed(1)} pontos)</span></div>`;
-  $('barras').innerHTML=P.map((q,i)=>`<div class="barra"><span>${q.k}</span><div class="t"><i style="background:${q.c}" data-w="${v[i]/5}"></i></div><b>${v[i].toFixed(1)}</b></div>`).join('');
+  $('kpis').innerHTML=`<div class="kpi"><b>${Math.round(media/5*100)}%</b><span>Índice Cuida-te</span></div><div class="kpi"><b>${amp<1?'Equilibrada':amp<2?'Desigual':'Muito desigual'}</b><span>Harmonia da roda (diferença de ${n1(amp)} pontos)</span></div>`;
+  $('barras').innerHTML=P.map((q,i)=>`<div class="barra"><span>${q.k}</span><div class="t"><i style="background:${q.c}" data-w="${v[i]/5}"></i></div><b>${n1(v[i])}</b></div>`).join('');
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('barras').querySelectorAll('i').forEach(i=>i.style.transform=`scaleX(${i.dataset.w})`)));
   if(r.prev){
-    const d=P.map((q,i)=>{const x=v[i]-r.prev.vals[i];return `${q.k} <span class="${x>=0.05?'sobe':x<=-0.05?'desce':''}">${x>0?'+':''}${x.toFixed(1)}</span>`});
+    const d=P.map((q,i)=>{const x=v[i]-r.prev.vals[i];return `${q.k} <span class="${x>=0.05?'sobe':x<=-0.05?'desce':''}">${x>0?'+':''}${n1(x)}</span>`});
     $('delta').hidden=false;$('delta').innerHTML=`Desde a tua roda de ${fmt(r.prev.date)}: ${d.join(' · ')}`;
   } else $('delta').hidden=true;
 
   const pf=PROF[perfilDe(v)];
   $('perfil').innerHTML=`<span class="eyebrow">O teu perfil neste momento</span><h3>${pf.n}</h3><p class="lead">${pf.l}</p>
-   <div class="trio"><div><b>O teu superpoder</b>${pf.sp}</div><div><b>O que te pode estar a custar</b>${pf.c}</div><div><b>A crença que talvez te prenda</b>"${pf.b}"</div></div>
+   <div class="trio"><div><b>O teu superpoder</b>${pf.sp}</div><div><b>O que te pode estar a custar</b>${pf.c}</div><div><b>A crença que talvez te prenda</b>“${pf.b}”</div></div>
    <p class="reenquadra">${pf.r}</p>${pf.x?`<p class="nota">${pf.x}</p>`:''}`;
 
   $('tensao').innerHTML=amp<0.5
    ?`<h3 style="margin-bottom:10px">Uma roda nivelada</h3><p>Nenhum pilar está a puxar pelos outros. A tensão aqui é entre ficares como estás e escolheres crescer. Qual dos quatro pilares, se subisse um ponto, mudaria mais a tua vida?</p>`
-   :`<div class="tensao-linha" style="--a:${P[hi].c};--b:${p.c}"><span class="ponto"><span class="traco" style="background:${P[hi].c}"></span>${P[hi].k} ${v[hi].toFixed(1)}</span><i></i><span class="ponto"><span class="traco" style="background:${p.c}"></span>${p.k} ${v[lo].toFixed(1)}</span></div><p>${TEN[hi][lo]}</p><p class="pequeno">A tua força mais alta é o recurso para cuidares do pilar mais baixo. Não precisas de começar do zero.</p>`;
+   :`<div class="tensao-linha" style="--a:${P[hi].c};--b:${p.c}"><span class="ponto"><span class="traco" style="background:${P[hi].c}"></span>${P[hi].k} ${n1(v[hi])}</span><i></i><span class="ponto"><span class="traco" style="background:${p.c}"></span>${p.k} ${n1(v[lo])}</span></div><p>${TEN[hi][lo]}</p><p class="pequeno">A tua força mais alta é o recurso para cuidares do pilar mais baixo. Não precisas de começar do zero.</p>`;
 
   if(r.ans){
     const idx=r.ans.map((a,i)=>({a,i}));
     const baixo=idx.filter(o=>o.a<=3).sort((x,y)=>x.a-y.a).slice(0,3);
     const alto=idx.filter(o=>o.a>=4).sort((x,y)=>y.a-x.a).slice(0,3);
-    const cartao=(o,full)=>{const q=P[Math.floor(o.i/3)];return `<div class="item" style="--pc:${q.c}"><div class="s">${q.k} · respondeste "${SC[o.a-1]}"</div><p class="pergunta">${q.q[o.i%3]}</p><p>${full?QI[o.i][0]:QI[o.i][2]}</p>${full?`<p class="gesto"><b>Um gesto:</b> ${QI[o.i][1]}</p>`:''}</div>`};
-    $('detBaixo').innerHTML=baixo.length?baixo.map(o=>cartao(o,1)).join(''):'<p class="vazio">Nenhuma resposta abaixo de "Às vezes". Bonito.</p>';
-    $('detAlto').innerHTML=alto.length?alto.map(o=>cartao(o,0)).join(''):'<p class="vazio">Ainda nenhuma resposta acima de "Bastante". As tuas forças estão à espera de serem regadas.</p>';
+    const cartao=(o,full)=>{const q=P[Math.floor(o.i/3)];const pts=[1,2,3,4,5].map(n=>`<i class="${n<=o.a?'on':''}"></i>`).join('');return `<article class="item" style="--pc:${q.c}"><div class="item__topo"><span class="item__pilar"><span class="traco" style="background:${q.c}"></span>${q.k}</span><span class="item__resp"><span class="escala" aria-hidden="true">${pts}</span>Respondeste ${SC[o.a-1].toLowerCase()}</span></div><p class="item__pergunta">${q.q[o.i%3]}</p><p class="item__leitura">${full?QI[o.i][0]:QI[o.i][2]}</p>${full?`<div class="item__gesto"><span>Um gesto</span>${QI[o.i][1]}</div>`:''}</article>`};
+    $('detBaixo').innerHTML=baixo.length?baixo.map(o=>cartao(o,1)).join(''):'<p class="vazio">Nenhuma resposta abaixo de “Às vezes”. Bonito.</p>';
+    $('detAlto').innerHTML=alto.length?alto.map(o=>cartao(o,0)).join(''):'<p class="vazio">Ainda nenhuma resposta acima de “Bastante”. As tuas forças estão à espera de serem regadas.</p>';
   } else {$('detBaixo').innerHTML='<p class="vazio">Refaz a roda para veres este detalhe.</p>';$('detAlto').innerHTML=''}
 
   $('foco').style.setProperty('--pc',p.c);
-  $('foco').innerHTML=`<span class="eyebrow">O pilar que mais te pede atenção</span><h3><span class="traco" style="background:${p.c}"></span>${p.k}</h3><p>${p.msg}</p><p class="forca">A tua força neste momento: <b>${P[hi].k}</b>. Apoia-te nela.</p>`;
-  $('dias').innerHTML=p.days.map((d,i)=>`<label class="dia${r.done.includes(i)?' feito':''}"><input type="checkbox" data-i="${i}"${r.done.includes(i)?' checked':''}><span><small>Dia ${i+1}</small><span class="txt">${d}</span></span></label>`).join('');
+  $('foco').innerHTML=`<span class="eyebrow">O pilar que mais te pede atenção</span><h3>${p.k}</h3><p>${p.msg}</p><p class="forca">A tua força neste momento: <b>${P[hi].k}</b>. Apoia-te nela.</p>`;
+  $('dias').style.setProperty('--pc',P[lo].hex);$('dias').innerHTML=p.days.map((d,i)=>`<label class="dia${r.done.includes(i)?' feito':''}"><input type="checkbox" data-i="${i}"${r.done.includes(i)?' checked':''}><span><small>Dia ${i+1}</small><span class="txt">${d}</span></span></label>`).join('');
   const W=[['Semana 1','Observar',WK[lo][0]],['Semana 2','Experimentar',WK[lo][1]],['Semana 3','Apoiar-te',`Usa a tua força em ${P[hi].k} para sustentar a mudança. O que já fazes bem aí pode ajudar-te aqui.`],['Semana 4','Integrar','Revê o mês, celebra o que mudou, por pouco que seja, e refaz a tua Roda Cuida-te.']];
-  $('semanas').innerHTML=W.map(w=>`<div class="semana"><b>${w[0]}</b><span><small>${w[1]}</small>${w[2]}</span></div>`).join('');
+  $('semanas').innerHTML=W.map(w=>`<div class="semana"><span class="semana__n">${w[0]}</span><h5>${w[1]}</h5><p>${w[2]}</p></div>`).join('');
   $('int90').placeholder='Por exemplo: '+pf.h;
   $('int90').value=r.int||'';$('carta').value=r.carta||'';
   $('reflexao').textContent=p.r;
@@ -649,7 +734,7 @@ $('dias').addEventListener('change',e=>{
 });
 $('copiarRes').onclick=async()=>{
   const r=store.get('cuidate-roda',null);if(!r)return;
-  const t='A minha Roda Cuida-te ('+fmt(r.date)+')\n'+P.map((p,i)=>p.k+': '+r.vals[i].toFixed(1)+'/5').join('\n')+'\nPerfil: '+PROF[perfilDe(r.vals)].n+(r.int?'\nIntenção para 90 dias: '+r.int:'')+'\n\nCuidar de ti não é luxo, é estratégia';
+  const t='A minha Roda Cuida-te ('+fmt(r.date)+')\n'+P.map((p,i)=>p.k+': '+n1(r.vals[i])+'/5').join('\n')+'\nPerfil: '+PROF[perfilDe(r.vals)].n+(r.int?'\nIntenção para 90 dias: '+r.int:'')+'\n\nCuidar de ti não é luxo, é estratégia';
   try{await navigator.clipboard.writeText(t);$('copiarMsg').textContent='Copiado, podes colá-lo numa mensagem para mim'}catch(e){$('copiarMsg').textContent='Não foi possível copiar neste ecrã'}
 };
 
@@ -664,6 +749,7 @@ ultimaBtn();
 /* ---------- Diário ---------- */
 const d0=new Date(),diaAno=Math.floor((d0-new Date(d0.getFullYear(),0,0))/864e5);
 $('fraseDia').textContent=FRASES[diaAno%FRASES.length];
+try{const t=d0.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});$('diaHoje').textContent=t.charAt(0).toUpperCase()+t.slice(1)}catch(e){}
 let en=null,pl=null;
 $('energia').innerHTML=ENERGIA.map((e,i)=>`<button type="button" class="chip" data-v="${i}">${e}</button>`).join('');
 $('pilarChips').innerHTML=P.map((p,i)=>`<button type="button" class="chip" data-v="${i}"><span class="traco" style="background:${p.c}"></span>${p.k}</button>`).join('');
