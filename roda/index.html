@@ -348,7 +348,7 @@ textarea:focus{outline:none;border-color:var(--tinta)}
       <div class="mel" aria-hidden="true"><label for="fSite">Não preencher</label><input id="fSite" name="site" type="text" tabindex="-1" autocomplete="off"></div>
       <label class="consent"><input type="checkbox" id="fConsent" required><span>Aceito que a Daniela Pizarro guarde estes dados para me contactar sobre o Método Cuida-te. Posso pedir para os apagar a qualquer momento através de <span class="email-dani"></span>.</span></label>
       <span class="erro" id="eConsent" aria-live="polite" style="margin-top:-14px"></span>
-      <div><button class="btn" type="submit" id="verRes">Ver o meu resultado <span class="seta">→</span></button></div>
+      <div><button class="btn" type="submit" id="verRes">Ver o meu resultado <span class="seta">→</span></button><p class="erro" id="eForm" aria-live="polite" style="margin-top:10px"></p></div>
     </form>
   </section>
 
@@ -647,7 +647,8 @@ function valida(){
   [['Nome','fNome'],['Email','fEmail'],['Tel','fTel']].forEach(([k,id])=>{$('e'+k).textContent=erros[k];$(id).setAttribute('aria-invalid',erros[k]?'true':'false')});
   $('eConsent').textContent=erros.Consent;
   const ok=!Object.values(erros).some(Boolean);
-  if(!ok){const f=['fNome','fEmail','fTel','fConsent'].find((id,i)=>Object.values(erros)[i]);if(f)$(f).focus()}
+  $('eForm').textContent=ok?'':'Falta corrigir um campo acima';
+  if(!ok){const f=['fNome','fEmail','fTel','fConsent'].find((id,i)=>Object.values(erros)[i]);if(f){try{$(f).scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}$(f).focus({preventScroll:true})}}
   return ok?{nome,email,telemovel:tel}:null;
 }
 async function enviar(d){
@@ -669,11 +670,16 @@ $('formDados').addEventListener('submit',e=>{
   e.preventDefault();
   if(!pendente)return mostra('inicio');
   const d=valida();if(!d)return;
-  enviar(d);
+  /* À prova de falhas: aconteça o que acontecer (browser antigo, Safari, etc.), a pessoa vê o resultado */
+  const r=pendente;
+  try{enviar(d)}catch(err){}
   nomeSessao=d.nome.split(' ')[0];
-  store.set('cuidate-roda',pendente);mostraRes(pendente);pendente=null;
-  $('formDados').reset();
-  mostra('res');ultimaBtn();
+  pendente=null;
+  store.set('cuidate-roda',r);
+  try{mostraRes(r)}catch(err){console.error('Roda: erro ao desenhar o resultado',err)}
+  try{$('formDados').reset()}catch(err){}
+  mostra('res');
+  try{ultimaBtn()}catch(err){}
 });
 
 /* ---------- Resultado ---------- */
