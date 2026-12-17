@@ -233,6 +233,8 @@ p + p{margin-top:16px}
 /* Visão em coral (15/12): bloco de cor cheia para dar vida logo a seguir ao topo (o verde-salva ficava colado ao petróleo do Para quem é).
    Letra branca a 400 (texto grande, 3.3:1), remate em petróleo, sombra das folhas em coral escuro. */
 #visao{background:var(--acento);color:#fff}
+/* 17/12: sombra leve na passagem do topo para o laranja */
+#visao::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(14px,1.6vw,22px);background:linear-gradient(rgba(70,25,8,.16),rgba(70,25,8,.05) 45%,rgba(70,25,8,0));pointer-events:none;z-index:2}
 #visao .manifesto{color:#fff;font-weight:400}
 #visao .manifesto em{color:var(--tinta);font-weight:500}
 .js #visao .manifesto .p{opacity:.3}
