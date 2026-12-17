@@ -126,6 +126,7 @@ p{max-width:60ch;text-wrap:pretty}
 .campo input{width:100%;min-height:52px;padding:12px 16px;border:1px solid var(--linha-forte);border-radius:4px;background:var(--branco);font-size:1rem;font-weight:400;transition:border-color .25s}
 .campo input:focus{outline:none;border-color:var(--tinta)}
 .campo input[aria-invalid=true]{border-color:var(--acento-escuro)}
+.tel:has(input[aria-invalid=true]) .tel__pais{border-color:var(--acento-escuro)}
 .erro{display:block;min-height:1.2em;margin-top:4px;font-size:.8rem;color:var(--acento-escuro)}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:.86rem;color:var(--suave);line-height:1.6;cursor:pointer}
 .consent input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--tinta)}
@@ -284,6 +285,14 @@ textarea:focus{outline:none;border-color:var(--tinta)}
 .apagar-pergunta p{margin:0 auto 12px;font-size:.86rem;color:var(--suave)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 17/12: telemóvel — botões do formulário e do fim com largura inteira, energia legível */
+@media (max-width:620px){
+  #verRes{width:100%;justify-content:center}
+  .acoes-fim:has(#refazer){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .acoes-fim:has(#refazer) .btn{width:100%;justify-content:center;padding-inline:8px;letter-spacing:1.2px}
+  #energia .chip{font-size:.7rem;padding-inline:2px}
+}
 </style>
 </head>
 <body>
