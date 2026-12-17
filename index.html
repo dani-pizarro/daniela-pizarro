@@ -906,7 +906,7 @@ const DADOS = {
   whatsapp: '351968847705',
   email: 'danielapizarro.coach@icloud.com',
   instagram: 'https://www.instagram.com/by_danielapizarro/',
-  roda: 'https://claude.ai/artifact/FTRaGs6BSJFQFU9GdBGwwJ',   // avaliação Roda Cuida-te (artefacto da Daniela, 10/12)
+  roda: 'roda/',   // avaliação Roda Cuida-te v2 (17/12), página do próprio site; antes: artefacto da Daniela
   mensagens: {
     header:     'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
     menu:       'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',
@@ -947,7 +947,8 @@ if (DADOS.instagram) {
 /* Roda Cuida-te: enquanto não houver link, o cartão diz "em breve" */
 const emBreve = el => { el.innerHTML = '<span class="passo__breve">Disponível em breve</span>'; };
 if (DADOS.roda) {
-  document.querySelectorAll('[data-roda]').forEach(a => { a.href = DADOS.roda; a.target = '_blank'; a.rel = 'noopener'; });
+  const externo = /^https?:/.test(DADOS.roda);
+  document.querySelectorAll('[data-roda]').forEach(a => { a.href = DADOS.roda; if (externo) { a.target = '_blank'; a.rel = 'noopener'; } });
 } else {
   document.querySelectorAll('[data-roda-acao]').forEach(emBreve);
 }
