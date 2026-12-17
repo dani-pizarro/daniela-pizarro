@@ -234,7 +234,7 @@ p + p{margin-top:16px}
    Letra branca a 400 (texto grande, 3.3:1), remate em petróleo, sombra das folhas em coral escuro. */
 #visao{background:var(--acento);color:#fff}
 /* 17/12: sombra leve na passagem do topo para o laranja */
-#visao::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(22px,2.6vw,38px);background:linear-gradient(rgba(60,20,5,.32),rgba(60,20,5,.12) 35%,rgba(60,20,5,.03) 70%,rgba(60,20,5,0));pointer-events:none;z-index:2}
+#visao{z-index:1;box-shadow:0 -10px 24px -6px rgba(70,40,25,.16),0 -2px 6px rgba(70,40,25,.06)}
 #visao .manifesto{color:#fff;font-weight:400}
 #visao .manifesto em{color:var(--tinta);font-weight:500}
 .js #visao .manifesto .p{opacity:.3}
