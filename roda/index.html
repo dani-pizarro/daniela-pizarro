@@ -92,6 +92,12 @@ p{max-width:60ch;text-wrap:pretty}
 .legenda b{display:flex;align-items:center;gap:10px;color:var(--tinta);font-size:.95rem;margin-bottom:2px}
 .traco{display:inline-block;width:18px;height:3px;border-radius:2px;flex:none}
 .acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#ultima:empty{display:none}
+.acoes{flex-direction:column;align-items:stretch;max-width:340px}
+.acoes .btn,#ultima,#ultima .btn{width:100%}
+@media (max-width:620px){.acoes{max-width:none}.acoes .btn{padding-inline:20px;letter-spacing:1.6px}}
+.convite .acoes-fim{flex-direction:column;align-items:center}
+.convite .acoes-fim .btn{width:min(100%,320px)}
 .fig{width:min(100%,520px);margin:0 auto}
 .fig svg{width:100%;height:auto;display:block}
 .campo input::placeholder{color:#a3aead}
@@ -742,7 +748,7 @@ $('copiarRes').onclick=async()=>{
 function ultimaBtn(){
   const u=store.get('cuidate-roda',null);$('ultima').innerHTML='';
   if(!u)return;
-  const b=document.createElement('button');b.className='btn btn--linha';b.textContent='Ver a minha última roda ('+fmt(u.date)+')';
+  const b=document.createElement('button');b.className='btn btn--linha';b.textContent='Ver a minha última roda';b.title='Feita a '+fmt(u.date);
   b.onclick=()=>{mostraRes(store.get('cuidate-roda',u));mostra('res')};$('ultima').appendChild(b);
 }
 ultimaBtn();

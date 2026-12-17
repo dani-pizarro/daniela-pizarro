@@ -524,6 +524,18 @@ p + p{margin-top:16px}
   .js .passo.rv{background-size:100% 1px}
   .js .manifesto .p{opacity:1}
 }
+
+/* 17/12: telemóvel — botões alinhados, com a mesma largura e o texto numa linha */
+@media (max-width:560px){
+  .hero__ctas{flex-direction:column;align-items:stretch;gap:12px}
+  .hero__ctas .bh{justify-content:center}
+  .btn{display:flex;width:100%;justify-content:center;text-align:center;padding:17px 18px;letter-spacing:1.1px;font-size:.7rem}
+  #comecar .passo__acao{grid-column:1 / -1}
+  .roda-cta{padding-inline:0}
+  #para-quem .btn{letter-spacing:.5px;padding-inline:12px;gap:8px}
+}
+.cartao__btn{display:block;text-align:center;padding:15px 12px;font-size:.72rem;text-wrap:balance}
+#comecar .btn{letter-spacing:1.5px;padding-inline:28px;white-space:nowrap}
 </style>
 </head>
 <body>
