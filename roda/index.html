@@ -103,7 +103,6 @@ p{max-width:60ch;text-wrap:pretty}
 .qconta{font-size:.84rem;color:var(--suave);font-variant-numeric:tabular-nums}
 .prog{height:3px;background:var(--linha);border-radius:2px;overflow:hidden;margin:12px 0 30px}
 .prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease),background .4s}
-.mini{display:block;width:110px;height:110px;margin:0 auto 22px}
 .q{font-size:clamp(1.35rem,2.6vw,1.8rem);min-height:3.6em;margin-bottom:26px;text-wrap:pretty}
 .opts{border-top:1px solid var(--linha)}
 .opt{width:100%;display:flex;align-items:center;gap:18px;min-height:58px;padding:14px 16px 14px 14px;border-bottom:1px solid var(--linha);text-align:left;font-size:1rem;font-weight:400;position:relative;transition:background .25s}
@@ -314,7 +313,6 @@ textarea:focus{outline:none;border-color:var(--tinta)}
 
   <!-- AVALIAÇÃO -->
   <section class="vista" id="v-quiz" aria-live="polite">
-    <svg class="mini" id="rodaMini" viewBox="0 0 320 320" aria-hidden="true"></svg>
     <div class="qcab"><span class="eyebrow" id="qPilar"></span><span class="qconta" id="qConta"></span></div>
     <div class="prog"><i id="qBarra"></i></div>
     <h2 class="q" id="qTexto"></h2>
@@ -588,7 +586,6 @@ function pergunta(){
   $('qTexto').textContent=p.q[qi%3];
   $('opts').innerHTML=SC.map((s,i)=>`<button class="opt${resp[qi]==i+1?' sel':''}" role="radio" aria-checked="${resp[qi]==i+1}" data-v="${i+1}" style="--pc:${p.c}"><span class="n">0${i+1}</span>${s}</button>`).join('');
   $('voltar').style.visibility=qi?'visible':'hidden';
-  roda($('rodaMini'),medias(resp),0);
 }
 $('opts').addEventListener('click',e=>{
   const b=e.target.closest('.opt');if(!b)return;
