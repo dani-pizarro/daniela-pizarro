@@ -574,7 +574,7 @@ async function enviar(d){
   const corpo={
     nome:d.nome,email:d.email,telemovel:d.telemovel,consentimento:true,
     identidade:+r.vals[0].toFixed(1),valor:+r.vals[1].toFixed(1),equilibrio:+r.vals[2].toFixed(1),proposito:+r.vals[3].toFixed(1),
-    indice:Math.round(r.vals.reduce((a,b)=>a+b,0)/4/5*100),perfil:PROF[k].n,foco:P[lo].k,
+    indice:Math.round(r.vals.reduce((a,b)=>a+b,0)/4/5*100),perfil:PROF[k].n,foco:P[lo].k,respostas:r.ans.slice(0,12),
     origem:u.get('utm_source')||u.get('origem')||'',site:$('fSite').value,t:Date.now()-inicio
   };
   try{
