@@ -230,8 +230,8 @@ p + p{margin-top:16px}
 .visao__ramo{position:absolute;z-index:0;pointer-events:none;color:#7a4a32;fill:#7a4a32;opacity:.13;mix-blend-mode:multiply;animation:balanca 9s ease-in-out infinite alternate}
 .visao__ramo--a{top:-6%;right:-10%;width:min(78vw,760px);transform-origin:100% 0}
 .visao__ramo--b{bottom:-8%;left:-12%;width:min(56vw,520px);opacity:.07;transform:rotate(180deg);transform-origin:0 100%;animation-name:balanca-b;animation-duration:11s}
-@keyframes balanca{from{transform:rotate(-2.5deg)}to{transform:rotate(2deg)}}
-@keyframes balanca-b{from{transform:rotate(178deg)}to{transform:rotate(182.5deg)}}
+@keyframes balanca{from{transform:rotate(-6deg)}to{transform:rotate(5deg)}}
+@keyframes balanca-b{from{transform:rotate(174deg)}to{transform:rotate(185deg)}}
 @media (max-width:700px){#visao{min-height:84svh}.visao__ramo--a{width:86vw;right:-24%;top:-2%}.visao__ramo--b{width:72vw;left:-22%;bottom:-2%;opacity:.1}}
 @media (prefers-reduced-motion:reduce){.visao__ramo{animation:none}}
 #visao .wrap{text-align:center;width:100%}
@@ -242,7 +242,12 @@ p + p{margin-top:16px}
    Letra branca a 400 (texto grande, 3.3:1), remate em petróleo, sombra das folhas em coral escuro. */
 #visao{background:var(--acento);color:#fff}
 /* 17/12: sombra leve na passagem do topo para o laranja */
-#visao{z-index:1;box-shadow:0 -10px 24px -6px rgba(70,40,25,.16),0 -2px 6px rgba(70,40,25,.06)}
+#visao{z-index:1}
+/* 18/12: a foto do topo funde-se no coral (sem a linha de corte por baixo do blazer) */
+.hero::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:clamp(80px,9vw,130px);background:linear-gradient(to bottom,rgba(232,100,58,0),rgba(232,100,58,.55) 55%,var(--acento));pointer-events:none}
+/* 18/12: o remate “escolha consciente.” ganha um traço amarelo quando a frase acaba de acender */
+#visao .manifesto em{background:linear-gradient(var(--girassol),var(--girassol)) 0 96%/0% .12em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.2s var(--ease)}
+#visao .manifesto.feito em{background-size:100% .12em}
 #visao .manifesto{color:#fff;font-weight:400}
 #visao .manifesto em{color:var(--tinta);font-weight:500}
 .js #visao .manifesto .p{opacity:.3}
@@ -1018,8 +1023,9 @@ function acender() {
   const prog = Math.min(1, Math.max(0, (vh * .82 - r.top) / (r.height + vh * .3)));
   const n = Math.round(prog * palavras.length);
   palavras.forEach((p, i) => p.classList.toggle('aceso', i < n));
+  man.classList.toggle('feito', n >= palavras.length);
 }
-if (semMovimento) palavras.forEach(p => p.classList.add('aceso'));
+if (semMovimento) { palavras.forEach(p => p.classList.add('aceso')); man.classList.add('feito'); }
 else { addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(acender); } }, {passive:true}); acender(); }
 
 /* Método: a Roda completa-se dimensão a dimensão */
