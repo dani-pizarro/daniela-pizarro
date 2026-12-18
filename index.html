@@ -158,8 +158,8 @@ p + p{margin-top:16px}
 .menu .btn{background:#fff;color:var(--tinta);border-color:#fff;align-self:flex-start}
 
 /* ---------- Hero (10/12, cópia fiel da referência do Whelisson): texto à esquerda, Daniela recortada sobre formas de cor à direita ---------- */
-.hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:center;padding:clamp(104px,8.5vw,130px) 0 clamp(48px,5vw,80px);background:linear-gradient(to bottom,rgba(253,247,239,0) 62%,rgba(253,247,239,.3) 74%,rgba(253,247,239,.72) 87%,var(--papel) 98%),linear-gradient(90deg,rgba(253,247,239,.8) 0%,rgba(253,247,239,.5) 32%,rgba(253,247,239,.04) 56%,rgba(253,247,239,0) 100%),url(assets/img/hero-lisboa-viva.webp) center bottom/cover no-repeat var(--papel);overflow:hidden}
-@media (max-width:900px){.hero{background:linear-gradient(to bottom,rgba(253,247,239,0) 48%,rgba(253,247,239,.35) 62%,rgba(253,247,239,.7) 74%,rgba(253,247,239,.92) 86%,var(--papel) 96%),linear-gradient(180deg,rgba(253,247,239,.8) 0%,rgba(253,247,239,.48) 50%,rgba(253,247,239,0) 100%),url(assets/img/hero-lisboa-viva.webp) 70% bottom/cover no-repeat var(--papel)}}
+.hero{position:relative;min-height:min(100svh,980px);display:flex;align-items:center;padding:clamp(104px,8.5vw,130px) 0 clamp(48px,5vw,80px);background:linear-gradient(to bottom,rgba(253,247,239,0) 62%,rgba(253,247,239,.3) 74%,rgba(253,247,239,.72) 87%,var(--papel) 98%),linear-gradient(90deg,rgba(253,247,239,.8) 0%,rgba(253,247,239,.5) 32%,rgba(253,247,239,.04) 56%,rgba(253,247,239,0) 100%),url(assets/img/hero-lisboa-suave.webp) center bottom/cover no-repeat var(--papel);overflow:hidden}
+@media (max-width:900px){.hero{background:linear-gradient(to bottom,rgba(253,247,239,0) 48%,rgba(253,247,239,.35) 62%,rgba(253,247,239,.7) 74%,rgba(253,247,239,.92) 86%,var(--papel) 96%),linear-gradient(180deg,rgba(253,247,239,.8) 0%,rgba(253,247,239,.48) 50%,rgba(253,247,239,0) 100%),url(assets/img/hero-lisboa-suave.webp) 70% bottom/cover no-repeat var(--papel)}}
 .hero > .wrap,.topo .wrap{max-width:1600px}
 .hero > .wrap{position:relative;z-index:3;width:100%}
 /* passagem suave do topo para a secção seguinte (10/12): o fundo e a foto dissolvem-se no creme */
@@ -169,6 +169,12 @@ p + p{margin-top:16px}
 .hero__eyebrow b{font-weight:300;margin:0 .2em}
 .hero h1{margin-top:clamp(26px,3.2vw,48px);font:500 clamp(2.3rem,4vw,4.2rem)/1.1 var(--f-titulo);letter-spacing:-.025em;color:var(--tinta);text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--acento)}
+.hero h1 span,.hero h1 em{display:block}
+/* telemóvel: texto do topo mais arrumado (18/12, pedido da Daniela) */
+@media (max-width:620px){
+  .hero__eyebrow{font-size:.78rem;white-space:nowrap;letter-spacing:0}
+  .hero .lead{text-align:justify;hyphens:auto;-webkit-hyphens:auto;max-width:none;text-wrap:wrap;font-size:.97rem;letter-spacing:-.005em}
+}
 .hero .lead{margin-top:clamp(26px,3vw,42px);font:400 clamp(1.02rem,1.25vw,1.22rem)/1.6 var(--f-corpo);color:var(--tinta);max-width:44ch}
 .hero__ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:clamp(30px,3.4vw,46px)}
 .bh{display:inline-flex;align-items:center;gap:14px;padding:14px 24px;border-radius:999px;font:600 clamp(.88rem,.95vw,.95rem)/1.2 var(--f-corpo);text-decoration:none;border:2px solid;transition:background .3s,color .3s,border-color .3s}
@@ -339,7 +345,7 @@ p + p{margin-top:16px}
 .sec-cab--centro .lead{max-width:56ch}
 /* Cartas Points of You: frente com imagem e nome (como as cartas dela), verso com o texto e o botão */
 .cartas__instr{margin:20px auto 0;max-width:none;text-align:center;font-size:.95rem;color:rgba(255,255,255,.66)}
-.cartas{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,28px);align-items:stretch}
+.cartas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.8vw,28px);align-items:stretch}
 .carta{perspective:1800px}
 .carta__in{position:relative;display:grid;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.9,.3,1)}
 .carta.virada .carta__in{transform:rotateY(180deg)}
@@ -537,6 +543,9 @@ p + p{margin-top:16px}
   #para-quem .btn{letter-spacing:.5px;padding-inline:12px;gap:8px}
 }
 .cartao__btn{display:block;text-align:center;padding:15px 8px;font-size:.68rem;letter-spacing:.02em;white-space:nowrap}
+/* 18/12: o verso nunca alarga a carta (antes o botão comprido da carta de grupo esticava-a e a imagem ficava mais alta) */
+.carta__in{grid-template-columns:minmax(0,1fr)}
+@media (max-width:560px){.carta__verso{padding-inline:12px}.cartao__btn{font-size:.64rem;letter-spacing:0;padding-inline:6px}}
 #comecar .btn{letter-spacing:1.5px;padding-inline:28px;white-space:nowrap}
 </style>
 </head>
@@ -577,8 +586,8 @@ p + p{margin-top:16px}
     <div class="wrap">
       <div class="hero__texto">
         <p class="hero__eyebrow rv">Coaching <b>|</b> Autoconhecimento <b>|</b> Autocuidado</p>
-        <!-- Frase de marca: desde 10/12, a pedido do Whelisson, com vírgula e sem ponto final (antes a Daniela pedia ponto final) -->
-        <h1 class="rv" style="--i:1">Cuidar de ti não é luxo, <em>é estratégia</em></h1>
+        <!-- Frase de marca (18/12, a pedido da Daniela): 2 frases, com ponto final no meio e no fim, “Ti” com maiúscula -->
+        <h1 class="rv" style="--i:1"><span>Cuidar de Ti não é luxo.</span> <em>É estratégia.</em></h1>
         <p class="lead rv" style="--i:2">Acompanho mulheres a partir dos 40 a voltarem a pôr-se na própria lista de prioridades.</p>
         <div class="hero__ctas rv" style="--i:3">
           <a class="bh bh--cheio" data-roda href="#comecar">Faz a tua avaliação gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -811,7 +820,7 @@ p + p{margin-top:16px}
               <p class="cartao__tag">Turmas em março e setembro</p>
               <p class="carta__titulo">Coaching de grupo</p>
               <p class="carta__texto">O Método Cuida-te em grupo, para partilhar experiências e criar novas estratégias de mudança.</p>
-              <a class="cartao__btn" data-wa="grupo" href="#">Quero entrar na próxima turma</a>
+              <a class="cartao__btn" data-wa="grupo" href="#">Quero a próxima turma</a>
               <button type="button" class="carta__voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Voltar</button>
             </div>
           </div>
@@ -878,7 +887,7 @@ p + p{margin-top:16px}
         <div class="chat__perguntas" id="chatPerguntas">
           <button type="button" class="chip" data-r="O coaching individual pode ser online ou presencial. Na conversa gratuita escolhemos o formato que funciona melhor para ti.">As sessões são online ou presenciais?</button>
           <button type="button" class="chip" data-r="As turmas abrem em março e setembro. Manda-me mensagem e digo-te as datas da próxima.">Quando começam as turmas de grupo?</button>
-          <button type="button" class="chip" data-r="Tenho especial interesse nas mulheres a partir dos 40, mas o acompanhamento respeita o momento de vida de cada mulher, seja ele qual for.">É só para mulheres com mais de 40?</button>
+          <button type="button" class="chip" data-r="Não. Trabalho sobretudo com mulheres a partir dos 40, mas acompanho qualquer mulher, seja qual for a fase da vida.">É só para mulheres com mais de 40?</button>
           <button type="button" class="chip" data-r="É normal. Na conversa gratuita de 30 minutos percebemos juntas o teu pedido e escolhemos o acompanhamento certo.">Não sei por onde começar.</button>
         </div>
         <a class="chat__wa" data-wa="faq" href="#"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89A11.82 11.82 0 0 0 12.05 0zm0 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 5.45 0 9.88 4.43 9.88 9.88 0 5.45-4.43 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>Continuar a conversa no WhatsApp</a>
@@ -893,7 +902,7 @@ p + p{margin-top:16px}
     <div class="rodape__grelha">
       <div>
         <p class="rodape__marca">Daniela Pizarro</p>
-        <p class="rodape__frase">Cuidar de ti não é luxo, é estratégia</p>
+        <p class="rodape__frase">Cuidar de Ti não é luxo. É estratégia.</p>
       </div>
       <ul class="rodape__contactos">
         <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><a data-wa="rodape" href="#" aria-label="WhatsApp: +351 968 847 705">+351 968 847 705</a></li>
@@ -919,7 +928,7 @@ p + p{margin-top:16px}
 const DADOS = {
   whatsapp: '351968847705',
   email: 'danielapizarro.coach@icloud.com',
-  instagram: 'https://www.instagram.com/by_danielapizarro/',
+  instagram: 'https://www.instagram.com/danielapizarro.coach/',
   roda: 'roda/',   // avaliação Roda Cuida-te v2 (17/12), página do próprio site; antes: artefacto da Daniela
   mensagens: {
     header:     'Olá Daniela! Vi o teu site e gostava de marcar a conversa gratuita de 30 minutos.',

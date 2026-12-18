@@ -461,7 +461,7 @@ textarea:focus{outline:none;border-color:var(--tinta)}
 <footer class="rodape">
   <p class="nome">Daniela Pizarro</p>
   <p class="pequeno" style="margin:2px auto 0">Life Coach · Método Cuida-te</p>
-  <p class="marca">Cuidar de ti não é luxo, é estratégia</p>
+  <p class="marca">Cuidar de Ti não é luxo. É estratégia.</p>
   <button class="apagar-link" id="apagar">Recomeçar do zero</button>
   <div class="apagar-pergunta" id="apagarPergunta" hidden>
     <p>Isto apaga a tua roda, o plano e o diário deste dispositivo. Queres continuar?</p>
@@ -504,10 +504,10 @@ const P=[
   r:'Que parte de ti está à espera de licença para começar?'}
 ];
 const SC=['Nada','Pouco','Às vezes','Bastante','Totalmente'];
-const FRASES=['Cuidar de ti não é luxo, é estratégia','Não tens de mudar tudo, tens de começar por ti','Os teus limites são uma forma de amor-próprio','Descansar também é produtivo','A mulher que és hoje merece a tua atenção','Pequenos gestos, repetidos, mudam uma vida','Escolher-te não é abandonar ninguém','Nunca é tarde para te conheceres de novo','O teu corpo não é um projeto, é a tua casa','Questionar o caminho é sinal de que estás acordada'];
+const FRASES=['Cuidar de Ti não é luxo. É estratégia.','Não tens de mudar tudo, tens de começar por ti','Os teus limites são uma forma de amor-próprio','Descansar também é produtivo','A mulher que és hoje merece a tua atenção','Pequenos gestos, repetidos, mudam uma vida','Escolher-te não é abandonar ninguém','Nunca é tarde para te conheceres de novo','O teu corpo não é um projeto, é a tua casa','Questionar o caminho é sinal de que estás acordada'];
 const PROF={
  inteira:{n:'A Mulher Inteira',l:'A tua roda mostra uma mulher que se tem escolhido. Os quatro pilares estão fortes e em harmonia, e isso não acontece por acaso: é fruto de escolhas repetidas, dia após dia.',sp:'Sabes cuidar de ti sem deixares de cuidar da vida. Tens uma base sólida para sonhar mais alto.',c:'O conforto pode tornar-se acomodação. Quando tudo está bem, é fácil deixar de crescer.',b:'Já estou bem, não preciso de mais.',r:'Estar bem é o melhor ponto de partida para ires mais longe, não um ponto de chegada.',h:'Escolher um sonho maior e dar-lhe 90 dias de atenção.'},
- reserva:{n:'A Mulher em Reserva',l:'A tua roda está a pedir-te uma pausa. Todos os pilares estão em baixo, o que costuma acontecer depois de muito tempo a dar mais do que se recebe. Não é falta de força: é sinal de que a força andou toda virada para fora.',sp:'Resistência. Chegaste até aqui a aguentar muito, e isso diz muito sobre ti.',c:'Energia, alegria e a sensação de que a vida é tua.',b:'Agora não é altura de pensar em mim.',r:'Se não for agora, quando? Cuidar de ti não é luxo, é estratégia.',h:'Recuperar energia antes de mudar o que quer que seja.',x:'Se este cansaço dura há muito tempo, fala também com o teu médico. Cuidar de ti inclui pedir ajuda.'},
+ reserva:{n:'A Mulher em Reserva',l:'A tua roda está a pedir-te uma pausa. Todos os pilares estão em baixo, o que costuma acontecer depois de muito tempo a dar mais do que se recebe. Não é falta de força: é sinal de que a força andou toda virada para fora.',sp:'Resistência. Chegaste até aqui a aguentar muito, e isso diz muito sobre ti.',c:'Energia, alegria e a sensação de que a vida é tua.',b:'Agora não é altura de pensar em mim.',r:'Se não for agora, quando? Cuidar de Ti não é luxo. É estratégia.',h:'Recuperar energia antes de mudar o que quer que seja.',x:'Se este cansaço dura há muito tempo, fala também com o teu médico. Cuidar de ti inclui pedir ajuda.'},
  datudo:{n:'A Que Dá Tudo',l:'Tens sentido e direção, mas o teu propósito parece estar a ser vivido à tua custa. Dás tudo ao trabalho, à família e aos outros, e ficas com pouco para ti.',sp:'Generosidade e capacidade de fazer acontecer.',c:'Sentires-te vista, reconhecida e com um espaço só teu.',b:'Se eu não fizer, ninguém faz.',r:'Quando te pões em primeiro lugar, o que dás aos outros passa a vir de um lugar cheio, não vazio.',h:'Continuar a dar, mas sem deixar de te incluir.'},
  0:{n:'A Mulher dos Mil Papéis',l:'És muitas coisas para muita gente: mãe, profissional, filha, amiga. Algures pelo caminho, a mulher por trás dos papéis ficou em segundo plano.',sp:'Adaptabilidade. Sabes ser o que cada momento pede.',c:'Reconheceres-te. Saberes o que queres tu, e não o que esperam de ti.',b:'Sou aquilo que faço pelos outros.',r:'Os papéis são o que fazes. Tu és quem escolhe como os vives.',h:'Reencontrar a mulher que és para além dos papéis.'},
  1:{n:'A Que Fica Para o Fim',l:'A tua lista de prioridades é longa, e tu estás quase sempre no fim dela. Dizes sim quando querias dizer não, e esperas que os outros reconheçam o teu valor.',sp:'Empatia. Percebes o que os outros precisam antes de pedirem.',c:'Tempo, energia e a sensação de que também mereces.',b:'Tenho de merecer o meu descanso.',r:'Não precisas de conquistar o direito a cuidar de ti. Já o tens.',h:'Subir na minha própria lista de prioridades.'},
@@ -750,7 +750,7 @@ $('dias').addEventListener('change',e=>{
 });
 $('copiarRes').onclick=async()=>{
   const r=store.get('cuidate-roda',null);if(!r)return;
-  const t='A minha Roda Cuida-te ('+fmt(r.date)+')\n'+P.map((p,i)=>p.k+': '+n1(r.vals[i])+'/5').join('\n')+'\nPerfil: '+PROF[perfilDe(r.vals)].n+(r.int?'\nIntenção para 90 dias: '+r.int:'')+'\n\nCuidar de ti não é luxo, é estratégia';
+  const t='A minha Roda Cuida-te ('+fmt(r.date)+')\n'+P.map((p,i)=>p.k+': '+n1(r.vals[i])+'/5').join('\n')+'\nPerfil: '+PROF[perfilDe(r.vals)].n+(r.int?'\nIntenção para 90 dias: '+r.int:'')+'\n\nCuidar de Ti não é luxo. É estratégia.';
   try{await navigator.clipboard.writeText(t);$('copiarMsg').textContent='Copiado, podes colá-lo numa mensagem para mim'}catch(e){$('copiarMsg').textContent='Não foi possível copiar neste ecrã'}
 };
 
